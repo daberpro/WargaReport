@@ -606,11 +606,11 @@ export default function ModalSigninRegister({ showModalFn }) {
                 </div>
 
                 <div className="flex flex-col max-md:h-full max-md:justify-start justify-center items-center w-full p-6 bg-brand-third rounded-bl-xl rounded-br-xl gap-4">
-                    <div className="flex flex-row justify-between items-center w-full gap-4">
+                    <div className="flex flex-col lg:flex-row justify-between items-center w-full gap-4">
                         <button
                             onClick={() => setKind("signin")}
                             className={
-                                "flex justify-center items-center w-1/2 p-4 rounded-4xl outline-none text-base font-public-sans font-normal cursor-pointer no-underline " +
+                                "flex justify-center items-center w-full lg:w-1/2 p-4 rounded-4xl outline-none text-base font-public-sans font-normal cursor-pointer no-underline " +
                                 (selectedKind === "signin"
                                     ? "bg-brand-primary text-white border-none"
                                     : "text-brand-default border-brand-border bg-brand-main")
@@ -621,7 +621,7 @@ export default function ModalSigninRegister({ showModalFn }) {
                         <button
                             onClick={() => setKind("register")}
                             className={
-                                "flex justify-center items-center w-1/2 p-4 rounded-4xl outline-none text-base font-public-sans font-normal cursor-pointer no-underline " +
+                                "flex justify-center items-center w-full lg:w-1/2 p-4 rounded-4xl outline-none text-base font-public-sans font-normal cursor-pointer no-underline " +
                                 (selectedKind === "register"
                                     ? "bg-brand-primary text-white border-none"
                                     : "text-brand-default border-brand-border bg-brand-main")

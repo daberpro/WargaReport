@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ScrollRestoration } from "react-router";
 import ModalContainer from "./ModalContainer";
 import AccountCreatedModal from "./AccountCreateModal";
+import { useSelector } from "react-redux";
 
 function PlusIcon() {
     return (
@@ -21,31 +22,14 @@ function PlusIcon() {
     );
 }
 
-export default function OfficerAccounts({
-    // officers = officers,
-    agencyCount = 7,
-}) {
-    const officers = [
-        {
-            name: "Hendra Kurniawan",
-            email: "hendra.k@pamjaya.co.id",
-            agency: "Perumda PAM JAYA (Clean Drinking Water)",
-            badgeId: "PAM-JKT-044",
-            phone: "+62 813-8820-4100",
-            active: true,
-        },
-        {
-            name: "Raka Wijaya",
-            email: "raka.wijaya@binamarga.jakarta.go.id",
-            agency: "Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)",
-            badgeId: "DBM-JKT-104",
-            phone: "+62 811-3401-992",
-            active: true,
-        },
-    ];
+export default function OfficerAccounts() {
+    const { agencies, officers } = useSelector((state) => state);
     const [showModal, setShowModal] = useState(false);
     const [showModalCreation, setShowModalCreation] = useState(false);
     const [isEdit, setIsEdit] = useState(false);
+
+
+
     return (
         <>
             <ScrollRestoration />
@@ -56,11 +40,11 @@ export default function OfficerAccounts({
                             Officer accounts
                         </span>
                         <p className="font-public-sans text-lg text-gray-500">
-                            {officers.length} officer
-                            {officers.length === 1
+                            {officers.officers.length} officer
+                            {officers.officers.length === 1
                                 ? "account"
                                 : "accounts"}{" "}
-                            across {agencyCount} available agencies.
+                            across {agencies?.agencies?.length} available agencies.
                         </p>
                     </div>
                     <button
@@ -73,9 +57,7 @@ export default function OfficerAccounts({
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
-                    <div
-                        className="grid grid-cols-[22%_1fr_16%_20%_10%] items-center gap-4 px-5 py-3 border-b border-brand-border bg-black/3 font-ibm-plex-mono uppercase tracking-wider text-gray-500"
-                    >
+                    <div className="grid grid-cols-[22%_1fr_16%_20%_10%] items-center gap-4 px-5 py-3 border-b border-brand-border bg-black/3 font-ibm-plex-mono uppercase tracking-wider text-gray-500">
                         <span>Officer</span>
                         <span>Agency</span>
                         <span>Badge ID</span>
@@ -83,7 +65,7 @@ export default function OfficerAccounts({
                         <span className="text-right">Status</span>
                     </div>
 
-                    {officers.map((o) => (
+                    {officers.officers.map((o) => (
                         <div
                             key={o.badgeId}
                             className="grid grid-cols-[22%_1fr_16%_20%_10%] items-center gap-4 px-5 py-4 border-b border-brand-border last:border-b-0 font-public-sans"
@@ -186,9 +168,13 @@ export default function OfficerAccounts({
                             name="agency"
                             id="agency"
                         >
-                            <option>
-                                Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)
-                            </option>
+                            {agencies?.agencies?.map((d, i) => {
+                                return (
+                                    <option value={d.id} key={"agencies-" + i}>
+                                        {d.agencyName}
+                                    </option>
+                                );
+                            })}
                         </select>
                     </div>
 

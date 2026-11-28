@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
-import { useLocalStorage } from "../../../lib/hooks/localStorageHook";
-import { getUserCredentialWithId, storageKeys } from "../../../lib/util";
 import StatusBadge from "../../StatusBadge";
+import { useEffect } from "react";
+import { useState } from "react";
 
 function ComplainCard(props) {
     return (
@@ -27,15 +27,25 @@ function ComplainCard(props) {
                 Awaiting verification
             </td>
             <td className="w-1/6 font-ibm-plex-mono text-brand-default flex items-center justify-center">
-                {props.lastUpdate?.month?.substring(0,3)} {props.lastUpdate?.date}
+                {props.lastUpdate?.month?.substring(0, 3)}{" "}
+                {props.lastUpdate?.date}
             </td>
         </tr>
     );
 }
 
 export default function ComplainContent() {
-    const { reports } = useSelector((state) => state.reports);
-    const user = getUserCredentialWithId();
+    const { reports, user } = useSelector((state) => state);
+    const [filtered, setFiltered] = useState([]);
+
+    useEffect(() => {
+        setFiltered(
+            reports.reports.filter(
+                ({ userId }) => userId === user.currentLoginUser.id,
+            ),
+        );
+    }, [reports, user]);
+    // const user = getUserCredentialWithId();
 
     return (
         <div className="flex py-6 items-start flex-col justify-center w-full gap-4">
@@ -72,9 +82,20 @@ export default function ComplainContent() {
                     </tr>
                 </thead>
                 <tbody className="flex w-full [&>tr:last-child]:rounded-b-xl items-center justify-center flex-col">
-                    {reports.filter(({email}) => email === user.email).map((data) => {
-                        return <ComplainCard key={data.id} {...data} />
-                    })}
+                    {filtered.length == 0 ? (
+                        <tr className="p-4 flex w-full bg-brand-third items-center justify-between">
+                            <td
+                                colSpan="6"
+                                className="font-public-sans font-semibold text-base flex items-center justify-center w-full text-black font-600"
+                            >
+                                No complaint you ever made
+                            </td>
+                        </tr>
+                    ) : (
+                        filtered.map((data) => {
+                            return <ComplainCard key={data.id} {...data} />;
+                        })
+                    )}
                 </tbody>
             </table>
         </div>

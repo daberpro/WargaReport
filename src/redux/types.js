@@ -9,6 +9,7 @@ export const userType = {
 };
 
 export const reportType = {
+    userId: "",
     alertChannels: [],
     anonymus: "",
     confirm: "",
@@ -69,7 +70,7 @@ export const agencyType = {
     supportHotline: "",
     dispatchEmail: "",
     officeAddress: "",
-    averageReponse: 0,
+    averageReponse: 0.0,
     openCases: 0,
 }
 

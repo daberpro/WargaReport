@@ -1,25 +1,22 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useSearchParams } from "react-router";
 import ModalSigninRegister from "./ModalSigninRegister";
-// import { useEffect } from "react";
-// import { getUserData, verifyUserCredential } from "../lib/util";
 import UserDropdownMenu from "./UserDropdown";
-// import { useContext } from "react";
-// import { UserContext } from "../lib/contexts";
 import BellIcon from "./icon/BellIcon";
 import { useSelector } from "react-redux";
-// import { useEffect } from "react";
+import { useEffect } from "react";
 
 export default function Navbar() {
     const user = useSelector((state) => state.user);
     const [collapse, setCollapse] = useState(true);
     const [modalSigninRegister, setSigninRegisterShow] = useState(false);
-    // const [alreadyLogin, setLoginStatus] = useState(false);
-    // const [userData, setUserData] = useContext(UserContext);
+    const [searchParams, setSearchParams] = useSearchParams();
 
-    // useEffect(() => {
-    //     setLoginStatus(verifyUserCredential());
-    // }, [userData]);
+    useEffect(() => {
+        const redirectAfter = searchParams.get("redirectTo");
+        setSigninRegisterShow(redirectAfter && redirectAfter?.length > 0);
+    },[searchParams]);
+
 
     return (
         <>
@@ -29,7 +26,7 @@ export default function Navbar() {
                     "flex justify-center lg:items-center items-start w-full border-b border-brand-border transition-[height] " +
                     (collapse
                         ? "overflow-y-hidden h-20"
-                        : "overflow-y-visible lg:h-20 h-84.75")
+                        : "overflow-y-visible h-fit")
                 }
             >
                 <div className="w-[90%] flex lg:flex-row flex-col justify-between lg:items-center items-start h-fit lg:h-full">
@@ -142,8 +139,7 @@ export default function Navbar() {
                                     >
                                         How it works
                                     </NavLink>
-
-                                    {user && (
+                                    {user?.currentLoginUser && (
                                         <NavLink
                                             className={({ isActive }) => {
                                                 return (
@@ -160,7 +156,10 @@ export default function Navbar() {
                                     )}
                                 </>
                             ) : (
-                                <Link to="/admin" className="px-4 py-2 items-center cursor-pointer rounded-4xl bg-brand-primary text-white flex gap-4">
+                                <Link
+                                    to="/admin"
+                                    className="px-4 py-2 items-center cursor-pointer rounded-4xl bg-brand-primary text-white flex gap-4"
+                                >
                                     <svg
                                         width="1em"
                                         height="1em"
@@ -186,8 +185,10 @@ export default function Navbar() {
                                                 />
                                             </clipPath>
                                         </defs>
-                                        </svg>
-                                        <span className="font-public-sans font-semibold">Admin Console</span>
+                                    </svg>
+                                    <span className="font-public-sans font-semibold">
+                                        Admin Console
+                                    </span>
                                 </Link>
                             )}
                         </div>

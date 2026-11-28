@@ -4,7 +4,7 @@ export default function AdminLayout() {
     return (
         <div className="flex flex-col justify-start items-start w-[90%] gap-4">
             <div className="w-full h-fit flex flex-row items-start justify-center">
-                <div className="w-full p-6 gap-4 items-start justify-center flex-col flex">
+                <div className="w-full py-6 gap-4 items-start justify-center flex-col flex">
                     <span className="uppercase text-brand-default text-base">
                         System Governance
                     </span>

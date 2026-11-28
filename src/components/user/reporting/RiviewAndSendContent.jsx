@@ -81,6 +81,7 @@ export default function RiviewAndSendContent() {
             ...data,
             id,
             email,
+            userId: user.currentLoginUser.id,
             dateCreation: {
                 month: months[date.getMonth()],
                 date: date.getDate(),

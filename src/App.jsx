@@ -56,6 +56,16 @@ function rehydrateStore() {
     });
 }
 
+function wrapAuthMiddlewareToPassSearchParams(args) {
+    return async function authMiddleware(arg, next) {
+        await rehydrateStore();
+        if (!verifyUserCredential(store.getState().users.users)) {
+            throw redirect(`/${args}`);
+        }
+        return await next();
+    };
+}
+
 async function authMiddleware(arg, next) {
     await rehydrateStore();
     if (!verifyUserCredential(store.getState().users.users)) {
@@ -67,7 +77,7 @@ async function authMiddleware(arg, next) {
 async function authAdminMiddleware(arg, next) {
     await rehydrateStore();
     if (!(store.getState().user.currentLoginUser.role == "admin")) {
-        throw redirect("/");
+        throw redirect("/user");
     }
     return await next();
 }
@@ -114,7 +124,11 @@ const router = createBrowserRouter([
             {
                 path: "/reporting",
                 element: <ReportingPage />,
-                middleware: [authMiddleware],
+                middleware: [
+                    wrapAuthMiddlewareToPassSearchParams(
+                        `?redirectTo=${encodeURIComponent("reporting")}`,
+                    ),
+                ],
                 children: [
                     {
                         index: true,
@@ -141,17 +155,25 @@ const router = createBrowserRouter([
             {
                 path: "/reporting/receipt",
                 element: <ReportingReceiptPage />,
-                middleware: [authMiddleware],
+                middleware: [
+                    wrapAuthMiddlewareToPassSearchParams(
+                        `?redirectTo=${encodeURIComponent("reporting")}`,
+                    ),
+                ],
             },
             {
                 path: "/notification",
                 element: <UserNotificationPage />,
-                middleware: [authMiddleware],
+                middleware: [
+                    wrapAuthMiddlewareToPassSearchParams(
+                        `?redirectTo=${encodeURIComponent("notification")}`,
+                    ),
+                ],
             },
             {
                 path: "/admin",
                 element: <AdminLayout />,
-                middleware: [authMiddleware,authAdminMiddleware],
+                middleware: [authMiddleware, authAdminMiddleware],
                 children: [
                     {
                         index: true,
@@ -186,7 +208,11 @@ const router = createBrowserRouter([
             {
                 path: "/user",
                 element: <UserFlowPage />,
-                middleware: [authMiddleware],
+                middleware: [
+                    wrapAuthMiddlewareToPassSearchParams(
+                        `?redirectTo=${encodeURIComponent("user")}`,
+                    ),
+                ],
                 children: [
                     {
                         index: true,
@@ -223,13 +249,12 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-
     const reduxDispatch = useDispatch();
 
     useEffect(() => {
-        reduxDispatch(usersActions.fetchUserThunk(store.getState().users));
+        reduxDispatch(usersActions.fetchUserThunk());
         reduxDispatch(categoriesActions.fetchCategoriesThunk());
-    },[reduxDispatch]);
+    }, [reduxDispatch]);
 
     return <RouterProvider router={router} />;
 }
