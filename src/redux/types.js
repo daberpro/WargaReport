@@ -46,8 +46,6 @@ export const reportType = {
 
 export const SLAType = {
     id: "", // use uuid
-    serviceDomain: "",
-    responsibleBoreau: "",
     target: 0,
     escalationTreshold: 0,
     status: ""

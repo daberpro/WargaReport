@@ -3,6 +3,14 @@ import { ScrollRestoration } from "react-router";
 import ModalContainer from "./ModalContainer";
 import AccountCreatedModal from "./AccountCreateModal";
 import { useSelector } from "react-redux";
+import * as YUP from "yup";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useDispatch } from "react-redux";
+import { officersActions } from "../../redux/slices/officers.slice";
+import { usersActions } from "../../redux/slices/users.slice";
+import { randomPasswordGenerator } from "../../lib/util";
+import { officerType, userType } from "../../redux/types";
 
 function PlusIcon() {
     return (
@@ -23,12 +31,68 @@ function PlusIcon() {
 }
 
 export default function OfficerAccounts() {
-    const { agencies, officers } = useSelector((state) => state);
+    const reduxDisptach = useDispatch();
+    const { agencies, officers, users } = useSelector((state) => state);
     const [showModal, setShowModal] = useState(false);
     const [showModalCreation, setShowModalCreation] = useState(false);
     const [isEdit, setIsEdit] = useState(false);
 
+    const schema = YUP.object({
+        fullname: YUP.string().required(),
+        email: YUP.string().email().required(),
+        phone: YUP.string()
+            .matches(
+                /^\+62?[0-9]+/,
+                "invalid phone number, phone number must start with +62",
+            )
+            .max(14),
+    });
 
+    const {
+        handleSubmit,
+        register,
+        formState: { errors },
+        reset,
+    } = useForm({
+        resolver: yupResolver(schema),
+    });
+
+    function handleOfficerData(data) {
+        const password = randomPasswordGenerator(4);
+        const userId = crypto.randomUUID();
+        const currentIndex = officers.officers.length + 1;
+
+        const userData = {
+            ...userType,
+            fullname: data.fullname,
+            phone: data.phone,
+            email: data.email,
+            role: "officer",
+            id: userId,
+            password: btoa(password),
+        };
+
+        reduxDisptach(usersActions.registerUser(userData));
+        reduxDisptach(usersActions.normalizeUsers(userData));
+        reduxDisptach(
+            officersActions.addNewOfficer({
+                userId,
+                agencyId: data.agency,
+                badgeId:
+                    agencies.normalizeAgenciesById[data.agency]?.agencyName
+                        .split(" ")
+                        .map((s) => s[0])
+                        .join("")
+                        .substring(0, 3) +
+                    "-JKT-" +
+                    "0".repeat(
+                        Math.max(3 - currentIndex.toString().length, 0),
+                    ) +
+                    currentIndex,
+            }),
+        );
+        reset();
+    }
 
     return (
         <>
@@ -44,7 +108,8 @@ export default function OfficerAccounts() {
                             {officers.officers.length === 1
                                 ? "account"
                                 : "accounts"}{" "}
-                            across {agencies?.agencies?.length} available agencies.
+                            across {agencies?.agencies?.length} available
+                            agencies.
                         </p>
                     </div>
                     <button
@@ -65,41 +130,44 @@ export default function OfficerAccounts() {
                         <span className="text-right">Status</span>
                     </div>
 
-                    {officers.officers.map((o) => (
-                        <div
-                            key={o.badgeId}
-                            className="grid grid-cols-[22%_1fr_16%_20%_10%] items-center gap-4 px-5 py-4 border-b border-brand-border last:border-b-0 font-public-sans"
-                        >
-                            <div className="flex flex-col gap-0.5 min-w-0">
-                                <span className=" font-semibold text-brand-default">
-                                    {o.name}
+                    {officers.officers.map((o) => {
+                        const userData = users;
+                        return (
+                            <div
+                                key={o.badgeId}
+                                className="grid grid-cols-[22%_1fr_16%_20%_10%] items-center gap-4 px-5 py-4 border-b border-brand-border last:border-b-0 font-public-sans"
+                            >
+                                <div className="flex flex-col gap-0.5 min-w-0">
+                                    <span className=" font-semibold text-brand-default">
+                                        {o.name}
+                                    </span>
+                                    <span className="truncate  text-gray-500">
+                                        {o.email}
+                                    </span>
+                                </div>
+                                <span className="text-sm text-brand-default">
+                                    {o.agency}
                                 </span>
-                                <span className="truncate  text-gray-500">
-                                    {o.email}
+                                <span className="font-ibm-plex-mono  text-brand-default">
+                                    {o.badgeId}
+                                </span>
+                                <span className="font-ibm-plex-mono  text-brand-default">
+                                    {o.phone}
+                                </span>
+                                <span className="flex justify-end">
+                                    <span
+                                        className={`rounded-full border px-3 py-0.5 font-ibm-plex-mono uppercase tracking-wider ${
+                                            o.active
+                                                ? "border-emerald-200 bg-emerald-100 text-emerald-800"
+                                                : "border-brand-border bg-black/5 text-gray-500"
+                                        }`}
+                                    >
+                                        {o.active ? "Active" : "Inactive"}
+                                    </span>
                                 </span>
                             </div>
-                            <span className="text-sm text-brand-default">
-                                {o.agency}
-                            </span>
-                            <span className="font-ibm-plex-mono  text-brand-default">
-                                {o.badgeId}
-                            </span>
-                            <span className="font-ibm-plex-mono  text-brand-default">
-                                {o.phone}
-                            </span>
-                            <span className="flex justify-end">
-                                <span
-                                    className={`rounded-full border px-3 py-0.5 font-ibm-plex-mono uppercase tracking-wider ${
-                                        o.active
-                                            ? "border-emerald-200 bg-emerald-100 text-emerald-800"
-                                            : "border-brand-border bg-black/5 text-gray-500"
-                                    }`}
-                                >
-                                    {o.active ? "Active" : "Inactive"}
-                                </span>
-                            </span>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </section>
             <ModalContainer
@@ -110,20 +178,28 @@ export default function OfficerAccounts() {
                 showModalFn={setShowModal}
                 subtitle={"Officer Access"}
             >
-                <form className="flex overflow-y-auto scrollbar-thin flex-col gap-4">
+                <form
+                    onSubmit={handleSubmit(handleOfficerData)}
+                    className="flex overflow-y-auto scrollbar-thin flex-col gap-4"
+                >
                     <div className="flex flex-col gap-2">
                         <label
                             className="uppercase text-brand-default text-sm"
-                            htmlFor="fullName"
+                            htmlFor="fullname"
                         >
                             Full Name
                         </label>
                         <input
                             className="p-4 border border-brand-border rounded-2xl outline-0"
-                            name="fullName"
+                            {...register("fullname")}
                             type="text"
-                            id="fullName"
+                            id="fullname"
                         />
+                        {errors.fullname && (
+                            <span className="text-red-500 w-full text-sm">
+                                {errors.fullname.message}
+                            </span>
+                        )}
                     </div>
 
                     <div className="flex flex-col gap-2">
@@ -135,10 +211,15 @@ export default function OfficerAccounts() {
                         </label>
                         <input
                             className="p-4 border border-brand-border rounded-2xl outline-0"
-                            name="email"
+                            {...register("email")}
                             type="email"
                             id="email"
                         />
+                        {errors.email && (
+                            <span className="text-red-500 w-full text-sm">
+                                {errors.email.message}
+                            </span>
+                        )}
                     </div>
 
                     <div className="flex flex-col gap-2">
@@ -150,10 +231,15 @@ export default function OfficerAccounts() {
                         </label>
                         <input
                             className="p-4 border border-brand-border rounded-2xl outline-0"
-                            name="phone"
+                            {...register("phone")}
                             type="tel"
                             id="phone"
                         />
+                        {errors.phone && (
+                            <span className="text-red-500 w-full text-sm">
+                                {errors.phone.message}
+                            </span>
+                        )}
                     </div>
 
                     <div className="flex flex-col gap-2">
@@ -165,7 +251,7 @@ export default function OfficerAccounts() {
                         </label>
                         <select
                             className="p-4 border border-brand-border rounded-2xl outline-0"
-                            name="agency"
+                            {...register("agency")}
                             id="agency"
                         >
                             {agencies?.agencies?.map((d, i) => {
@@ -188,7 +274,7 @@ export default function OfficerAccounts() {
                         <input
                             placeholder="Auto-generated if blank"
                             className="p-4 border border-brand-border rounded-2xl outline-0"
-                            name="badgeId"
+                            {...register("badgeId")}
                             type="text"
                             id="badgeId"
                         />
@@ -207,8 +293,6 @@ export default function OfficerAccounts() {
                         </button>
                         <button
                             className="px-4 cursor-pointer py-2 bg-brand-primary text-white rounded-4xl"
-                            name="action"
-                            value="verified"
                             type="submit"
                         >
                             Create account

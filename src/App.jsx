@@ -42,6 +42,9 @@ import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { usersActions } from "./redux/slices/users.slice";
 import { categoriesActions } from "./redux/slices/categories.slice";
+import { agenciesActions } from "./redux/slices/agencies.slice";
+import { slaBenchmarkActions } from "./redux/slices/sla.benchmark.slice";
+import { officersActions } from "./redux/slices/officers.slice";
 
 function rehydrateStore() {
     return new Promise((res) => {
@@ -252,8 +255,23 @@ export default function App() {
     const reduxDispatch = useDispatch();
 
     useEffect(() => {
-        reduxDispatch(usersActions.fetchUserThunk());
-        reduxDispatch(categoriesActions.fetchCategoriesThunk());
+        async function initializeStore() {
+            await reduxDispatch(usersActions.fetchUserThunk()).unwrap();
+            reduxDispatch(usersActions.normalizeUsers());
+
+            await reduxDispatch(categoriesActions.fetchCategoriesThunk()).unwrap();
+            reduxDispatch(categoriesActions.normalizeCategories());
+
+            await reduxDispatch(agenciesActions.fetchAgenciesThunk()).unwrap();
+            reduxDispatch(agenciesActions.normalizeAgencies());
+
+            await reduxDispatch(slaBenchmarkActions.fetchSLABenchmarkThunk()).unwrap();
+            reduxDispatch(slaBenchmarkActions.normalizeSLABenchmarks());
+
+            reduxDispatch(officersActions.normalizeOfficers());
+        }
+
+        initializeStore();
     }, [reduxDispatch]);
 
     return <RouterProvider router={router} />;

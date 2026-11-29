@@ -4,17 +4,72 @@ const reportsSlice = createSlice({
     name: "reports",
     initialState: {
         reports: [], // reportType[]
-        normalizeReports: {}
+        normalizeReportsById: {},
+        normalizeReportsByUserId: {}
     },
     reducers: {
-        normalizeReports(prevState) {
+        normalizeReportUpdateByReportId(prevState, {payload}) {
             return {
                 ...prevState,
-                normalizeReports: prevState.reports.reduce((acc, data) => {
+                normalizeReportsById: {
+                    ...prevState.normalizeReportsById,
+                    [payload.id]: {
+                        ...payload
+                    },
+                },
+                normalizeReportsByUserId: {
+                    ...prevState.normalizeReportsByUserId,
+                    [payload.userId]: prevState.normalizeReportsByUserId[payload.userId].map((d) => {
+                        if (d.id == payload.id) {
+                            return payload;
+                        }
+                        return d;
+                    }),
+                }
+            }
+        },
+        normalizeReports(prevState, { payload }) {
+
+            if (Object.keys(prevState.normalizeReportsById).length == 0 && Object.keys(prevState.normalizeReportsByUserId).length == 0) {
+
+                const normalizeByUserId = {};
+                prevState.reports.forEach(d => {
+                    if (!Array.isArray(normalizeByUserId[d.userId])) {
+                        normalizeByUserId[d.userId] = [d];
+                        return;
+                    }
+                    normalizeByUserId[d.userId].push(d);
+                });
+
+                const normalizeById = prevState.reports.reduce((acc, data) => {
                     acc[data.id] = data;
-                    acc[data.userId] = prevState.reports.filter(d => d.userId == data.userId);
                     return acc;
-                }, {})
+                }, {});
+
+                return {
+                    ...prevState,
+                    normalizeReportsByUserId: normalizeByUserId,
+                    normalizeReportsById: normalizeById
+                }
+            }
+
+            if (!payload) return prevState;
+
+            return {
+                ...prevState,
+                normalizeReportsById: {
+                    ...prevState.normalizeReportsById,
+                    [payload.id]: {
+                        ...payload
+                    },
+                },
+                normalizeReportsByUserId: {
+                    ...prevState.normalizeReportsByUserId,
+                    [payload.userId]: [
+                        ...prevState.normalizeReportsByUserId[payload.userId],
+                        ...payload
+                    ],
+                }
             }
         },
         addReport(prevState, { payload }) {

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "d1000001-1111-4000-a000-000000000001",
+    "agencyName": "Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)",
+    "jurisdictionStatement": "Penyelenggaraan dan pemeliharaan infrastruktur jalan, jembatan, trotoar, serta utilitas jaringan jalan di wilayah Provinsi DKI Jakarta.",
+    "supportHotline": "+62 (21) 384-5120",
+    "dispatchEmail": "pengaduan@binamarga.jakarta.go.id",
+    "officeAddress": "Jl. Taman Jatibaru No.1, Cideng, Gambir, Jakarta Pusat",
+    "averageReponse": 2.1,
+    "openCases": 142
+  },
+  {
+    "id": "d1000002-2222-4000-a000-000000000002",
+    "agencyName": "Perumda PAM JAYA (Clean Drinking Water)",
+    "jurisdictionStatement": "Pengelolaan sistem penyediaan air minum (SPAM), distribusi air bersih, serta penanganan kebocoran pipa di seluruh wilayah DKI Jakarta.",
+    "supportHotline": "+62 (21) 570-4250",
+    "dispatchEmail": "layanan@pamjaya.co.id",
+    "officeAddress": "Jl. Penjernihan II, Bendungan Hilir, Tanah Abang, Jakarta Pusat",
+    "averageReponse": 1.4,
+    "openCases": 64
+  },
+  {
+    "id": "d1000003-3333-4000-a000-000000000003",
+    "agencyName": "Dinas Perhubungan DKI Jakarta (PJU & Traffic)",
+    "jurisdictionStatement": "Manajemen rekayasa lalu lintas, transportasi publik, serta pengawasan penerangan jalan umum dan rambu lalu lintas di DKI Jakarta.",
+    "supportHotline": "+62 (21) 350-1349",
+    "dispatchEmail": "dispatch@dishub.jakarta.go.id",
+    "officeAddress": "Jl. Taman Jatibaru No.1, Cideng, Gambir, Jakarta Pusat",
+    "averageReponse": 1.8,
+    "openCases": 95
+  },
+  {
+    "id": "d1000004-4444-4000-a000-000000000004",
+    "agencyName": "Dinas Lingkungan Hidup DKI Jakarta (Waste & Rivers)",
+    "jurisdictionStatement": "Pengelolaan persampahan, kebersihan badan air dan sungai, serta pengendalian pencemaran lingkungan hidup di Provinsi DKI Jakarta.",
+    "supportHotline": "+62 (21) 809-2740",
+    "dispatchEmail": "satgas.kebersihan@lingkunganhidup.jakarta.go.id",
+    "officeAddress": "Jl. Mandala V No.67, Cililitan, Kramat Jati, Jakarta Timur",
+    "averageReponse": 1.6,
+    "openCases": 89
+  },
+  {
+    "id": "d1000005-5555-4000-a000-000000000005",
+    "agencyName": "Dinas Pertamanan dan Hutan Kota DKI Jakarta",
+    "jurisdictionStatement": "Pengelolaan ruang terbuka hijau (RTH), pemeliharaan taman kota, hutan kota, serta penanganan pohon rawan tumbang di DKI Jakarta.",
+    "supportHotline": "+62 (21) 532-8454",
+    "dispatchEmail": "forestry@pertamanan.jakarta.go.id",
+    "officeAddress": "Jl. Aipda KS Tubun No.1, Petamburan, Tanah Abang, Jakarta Pusat",
+    "averageReponse": 2.8,
+    "openCases": 41
+  },
+  {
+    "id": "d1000006-6666-4000-a000-000000000006",
+    "agencyName": "Satpol PP Provinsi DKI Jakarta (Public Order)",
+    "jurisdictionStatement": "Penegakan peraturan daerah (Perda), penyelenggaraan ketertiban umum, serta ketenteraman masyarakat di wilayah Provinsi DKI Jakarta.",
+    "supportHotline": "+62 (21) 382-2255",
+    "dispatchEmail": "pengaduan@satpolpp.jakarta.go.id",
+    "officeAddress": "Jl. Kebon Sirih No.18, Gambir, Jakarta Pusat",
+    "averageReponse": 2.3,
+    "openCases": 53
+  },
+  {
+    "id": "d1000007-7777-4000-a000-000000000007",
+    "agencyName": "Dinas Cipta Karya, Tata Ruang & Pertanahan (Citata)",
+    "jurisdictionStatement": "Pengawasan tata ruang, perizinan dan kelaikan konstruksi bangunan gedung, serta penataan pertanahan di wilayah DKI Jakarta.",
+    "supportHotline": "+62 (21) 382-2081",
+    "dispatchEmail": "pengaduan@citata.jakarta.go.id",
+    "officeAddress": "Jl. Taman Jatibaru No.1, Cideng, Gambir, Jakarta Pusat",
+    "averageReponse": 2.6,
+    "openCases": 37
+  }
+]

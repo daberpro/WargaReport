@@ -86,7 +86,7 @@ export function verifyUserCredential(allUsers) {
     const { token } = getData(storageKeys.CREDENTIAL) || { token: "" };
 
     if (id && token && allUsers) {
-        const user = allUsers.find(d => d.id == id);
+        const user = allUsers.find((d) => d.id == id);
         const email = atob(token);
         if (email == user?.email) {
             return user;
@@ -132,7 +132,8 @@ export function registerUser({
         (allUsers &&
             !allUsers.find(
                 ({ email: usrMail }) =>
-                    usrMail?.trim()?.toLowerCase() === email?.trim()?.toLowerCase(),
+                    usrMail?.trim()?.toLowerCase() ===
+                    email?.trim()?.toLowerCase(),
             ))
     ) {
         const userId = window.crypto.randomUUID();
@@ -143,10 +144,33 @@ export function registerUser({
             nik,
             password: btoa(password),
             id: userId,
-            role: "user"
+            role: "user",
         };
         return registerInfo;
     }
 
     return null;
+}
+
+/**
+ * insert the number of password length, and return password with 4x length
+ * combination of A-Z,a-z,0-9, and char of @%!*?&
+ * @param {Number} length
+ * @returns {String}
+ */
+export function randomPasswordGenerator(length) {
+    let result = "";
+    for (let i = 0; i < length; i++) {
+        result += String.fromCharCode(
+            "A".charCodeAt(0) + Math.floor(Math.random() * 26),
+        );
+        result += String.fromCharCode(
+            "a".charCodeAt(0) + Math.floor(Math.random() * 26),
+        );
+        result += String.fromCharCode(
+            "0".charCodeAt(0) + Math.floor(Math.random() * 10),
+        );
+        result += "@%!*?&"[Math.floor(Math.random() * 6)];
+    }
+    return result;
 }

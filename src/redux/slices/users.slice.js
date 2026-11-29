@@ -5,7 +5,7 @@ const fetchUserThunk = createAsyncThunk(
     "fetch/users",
     async (payload, thunkApi) => {
         try {
-            const raw = await fetch("/users.json");
+            const raw = await fetch("/data/users.json");
             const cooked = await raw.json();
             return cooked;
         } catch (err) {
@@ -24,6 +24,7 @@ const registerOrUpdateSlice = createSlice({
     name: "users",
     initialState: {
         users: [], // userType[]
+        normalizeUsersById: {},
         info: {
             isLoading: false,
             isFulfilled: false,
@@ -48,6 +49,30 @@ const registerOrUpdateSlice = createSlice({
                 }),
             };
         },
+
+        normalizeUsers(prevState, { payload }) {
+
+            if (Object.keys(prevState.normalizeUsersById).length == 0) {
+                const normalizeUsers = {};
+                prevState.users.forEach((d) => {
+                    normalizeUsers[d.id] = d;
+                });
+                return {
+                    ...prevState,
+                    normalizeUsersById: normalizeUsers
+                };
+            }
+
+            if (!payload) return prevState;
+
+            return {
+                ...prevState,
+                normalizeUsersById: {
+                    ...prevState.normalizeUsersById,
+                    [payload.id]: payload
+                }
+            }
+        }
     },
     extraReducers(builder) {
         return builder.addAsyncThunk(fetchUserThunk, {
@@ -65,7 +90,7 @@ const registerOrUpdateSlice = createSlice({
             fulfilled(prevState, { payload }) {
                 return {
                     ...prevState,
-                    users: [...prevState.users, payload],
+                    users: payload,
                     info: {
                         ...prevState.info,
                         isLoading: false,

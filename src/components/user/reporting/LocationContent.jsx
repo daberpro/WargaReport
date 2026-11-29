@@ -6,7 +6,7 @@ import { TempReportContext } from "../../../lib/contexts";
 import { ScrollRestoration, useOutletContext } from "react-router";
 import { FormNavigation } from "./FormNavigation";
 
-export default function LocationContent(props) {
+export default function LocationContent() {
     const schemaValidate = YUP.object({
         area: YUP.string().required(),
         address: YUP.string().required(),

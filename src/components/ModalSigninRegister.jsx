@@ -43,7 +43,7 @@ function SignInForm(props) {
     return (
         <form
             onSubmit={handleSubmit((data) => {
-                const readyToUseUserData = signinUser({...data, allUsers: users});
+                const readyToUseUserData = signinUser({ ...data, allUsers: users });
                 setFailed(!readyToUseUserData);
                 if (readyToUseUserData) {
                     reduxDispatch(usersActions.loginUser(readyToUseUserData));
@@ -241,7 +241,7 @@ function RegisterForm() {
             .matches(/[A-Z]/, "password atleast have one capital letter")
             .matches(/[a-z]/, "password atleast have one letter")
             .matches(/[0-9]/, "password atleast have one number")
-            .matches(/[@%!%*?&]/, "password atleast have one symbol @%!%*?&")
+            .matches(/[@!%*?&]/, "password atleast have one symbol @%!%*?&")
             .required(),
         nik: YUP.string()
             .required()

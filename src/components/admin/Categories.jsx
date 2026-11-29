@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { categoriesActions } from "../../redux/slices/categories.slice";
 import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 
 function PlusIcon() {
     return (
@@ -46,7 +47,10 @@ function PencilIcon() {
 
 export default function Categories() {
 
-    const { categories } = useSelector((state) => state.categories);
+    const { slaBenchmarks, categories, agencies } = useSelector(
+        (state) => state,
+    );
+    const reduxDispatch = useDispatch();
 
     const schema = YUP.object({
         category: YUP.string().required(),
@@ -70,7 +74,8 @@ export default function Categories() {
     const [isEdit, setIsEdit] = useState(false);
 
     function handleAddOrEdit(data) {
-        reduxDispatch(categoriesActions.addCategory({
+        reduxDispatch(
+            categoriesActions.addCategory({
             id: crypto.randomUUID(),
             name: data.category,
             agencyId: "", // reference agencyType
@@ -106,37 +111,42 @@ export default function Categories() {
                 </div>
 
                 <ul className="overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
-                    {categories.map((c) => (
-                        <li
-                            key={c.name}
-                            className="flex items-center justify-between gap-4 px-5 py-4 border-b border-brand-border last:border-b-0"
-                        >
-                            <div className="flex flex-col gap-0.5 font-public-sans">
-                                <span className="text-lg font-semibold text-brand-default">
-                                    {c.name}
-                                </span>
-                                <span className=" text-gray-500">{c.sub}</span>
-                                <span className=" text-gray-500">
-                                    Assigned to: {c.agency}
-                                </span>
-                            </div>
+                    {categories.categories.map((c) => {
+                        const agency = agencies.normalizeAgenciesById[c.agencyId];
+                        const sla = slaBenchmarks.normalizeSLABenchmarksById[c.SLAId];
+                        return (
+                            <li
+                                key={c.agencyId}
+                                className="flex items-center justify-between gap-4 px-5 py-4 border-b border-brand-border last:border-b-0"
+                            >
+                                <div className="flex flex-col gap-0.5 font-public-sans">
+                                    <span className="text-lg font-semibold text-brand-default">
+                                        {c.name}
+                                    </span>
+                                    <span className=" text-gray-500">{c.citizenFacingLabel}</span>
+                                    <span className=" text-gray-500">
+                                        Assigned to: {agency.agencyName}
+                                    </span>
+                                </div>
 
-                            <div className="flex shrink-0 items-center gap-6 font-ibm-plex-mono text-brand-default">
-                                <span>{c.sla}h SLA</span>
-                                <span className="w-fit text-right">
-                                    {c.reports}{" "}
-                                    {c.reports === 1 ? "report" : "reports"}
-                                </span>
-                                <button
-                                    onClick={() => setShowModal(true)}
-                                    className="flex items-center gap-1.5 font-semibold text-emerald-800 cursor-pointer"
-                                >
-                                    <PencilIcon />
-                                    Edit
-                                </button>
-                            </div>
-                        </li>
-                    ))}
+                                <div className="flex shrink-0 items-center gap-6 font-ibm-plex-mono text-brand-default">
+                                    <span>{sla.target}h SLA</span>
+                                    <span className="w-fit text-right">
+                                        {c.reports}{" "}
+                                        {c.reports === 1 ? "report" : "reports"}
+                                    </span>
+                                    <button
+                                        onClick={() => setShowModal(true)}
+                                        className="flex items-center gap-1.5 font-semibold text-emerald-800 cursor-pointer"
+                                    >
+                                        <PencilIcon />
+                                        Edit
+                                    </button>
+                                </div>
+                            </li>
+                        )
+                    }
+                    )}
                 </ul>
             </section>
             <ModalContainer
@@ -181,9 +191,11 @@ export default function Categories() {
                             {...register("agency")}
                             id="agency"
                         >
-                            <option>
-                                Dinas Bina Marga DKI Jakarta (Roads & Sidewalks)
-                            </option>
+                            {
+                                agencies.agencies.map((d) => {
+                                    return <option value={d.id} key={"opt-agency-"+d.id}>{d.agencyName}</option>
+                                })
+                            }
                         </select>
                         {errors.agency && (
                             <span className="text-red-500 w-full text-sm">
@@ -200,12 +212,17 @@ export default function Categories() {
                             >
                                 SLA Window (Hours)
                             </label>
-                            <input
+                            <select
                                 className="p-4 border border-brand-border rounded-2xl outline-0"
                                 {...register("sla")}
-                                type="number"
                                 id="sla"
-                            />
+                            >
+                                {
+                                    slaBenchmarks.slaBenchmarks.map((d) => {
+                                        return <option value={d.id} key={"sla-"+d.id}>{d.target} hours (treshold {d.escalationTreshold})</option>
+                                    })
+                                }
+                            </select>
                             {errors.sla && (
                                 <span className="text-red-500 w-full text-sm">
                                     {errors.sla.message}

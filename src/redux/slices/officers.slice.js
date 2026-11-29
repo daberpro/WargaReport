@@ -4,8 +4,46 @@ const officerSlice = createSlice({
     name: "officers",
     initialState: {
         officers: [], // officerType[]
+        normalizeOfficersById: {},
     },
     reducers: {
+        normalizeOfficerUpdateById(prevState, { payload }) {
+            return {
+                ...prevState,
+                normalizeOfficersById: {
+                    ...prevState.normalizeOfficersById,
+                    [payload.id]: {
+                        ...prevState.normalizeOfficersById[payload.id],
+                        ...payload,
+                    },
+                },
+            };
+        },
+        normalizeOfficers(prevState, { payload }) {
+            if (Object.keys(prevState.normalizeOfficersById).length === 0) {
+                const normalizeById = prevState.officers.reduce((acc, data) => {
+                    acc[data.userId] = data;
+                    return acc;
+                }, {});
+
+                return {
+                    ...prevState,
+                    normalizeOfficersById: normalizeById,
+                };
+            }
+
+            if (!payload) return prevState;
+
+            return {
+                ...prevState,
+                normalizeOfficersById: {
+                    ...prevState.normalizeOfficersById,
+                    [payload.id]: {
+                        ...payload,
+                    },
+                },
+            };
+        },
         addNewOfficer(prevState, { payload }) {
             return {
                 ...prevState,

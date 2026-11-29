@@ -1,15 +1,14 @@
 import { yupResolver } from "@hookform/resolvers/yup";
+import { ScrollRestoration, useNavigate } from "react-router";
+import { useSelector, useDispatch } from "react-redux";
 import { useContext } from "react";
 import { useForm } from "react-hook-form";
 import * as YUP from "yup";
-import { TempReportContext, UserContext } from "../../../lib/contexts";
-import { useLocalStorage } from "../../../lib/hooks/localStorageHook";
-import { getUserCredentialWithId, storageKeys } from "../../../lib/util";
-import { ScrollRestoration, useNavigate } from "react-router";
-import { FormNavigation } from "./FormNavigation";
-import { useDispatch } from "react-redux";
+
+import { TempReportContext } from "../../../lib/contexts";
+import { getUserCredentialWithId } from "../../../lib/util";
 import { reportsActions } from "../../../redux/slices/reports.slice";
-import { useSelector } from "react-redux";
+import { FormNavigation } from "./FormNavigation";
 
 export default function RiviewAndSendContent() {
     const reduxDispatch = useDispatch();
@@ -96,6 +95,7 @@ export default function RiviewAndSendContent() {
             },
         };
         reduxDispatch(reportsActions.addReport(copyReportData));
+        reduxDispatch(reportsActions.normalizeReports(copyReportData));
         reset();
 
         const urlParams = new URLSearchParams();
