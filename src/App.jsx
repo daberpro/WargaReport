@@ -43,7 +43,6 @@ import { useDispatch } from "react-redux";
 import { usersActions } from "./redux/slices/users.slice";
 import { categoriesActions } from "./redux/slices/categories.slice";
 import { agenciesActions } from "./redux/slices/agencies.slice";
-import { slaBenchmarkActions } from "./redux/slices/sla.benchmark.slice";
 import { officersActions } from "./redux/slices/officers.slice";
 
 function rehydrateStore() {
@@ -256,18 +255,22 @@ export default function App() {
 
     useEffect(() => {
         async function initializeStore() {
-            await reduxDispatch(usersActions.fetchUserThunk()).unwrap();
+            try {
+                await Promise.all([
+                    reduxDispatch(usersActions.fetchUserThunk()).unwrap(),
+                    reduxDispatch(categoriesActions.fetchCategoriesThunk()).unwrap(),
+                    reduxDispatch(agenciesActions.fetchAgenciesThunk()).unwrap(),
+                ]);
+            } catch (error) {
+                if (error?.name !== "ConditionError") {
+                    console.error(error);
+                    return;
+                }
+            }
+
             reduxDispatch(usersActions.normalizeUsers());
-
-            await reduxDispatch(categoriesActions.fetchCategoriesThunk()).unwrap();
             reduxDispatch(categoriesActions.normalizeCategories());
-
-            await reduxDispatch(agenciesActions.fetchAgenciesThunk()).unwrap();
             reduxDispatch(agenciesActions.normalizeAgencies());
-
-            await reduxDispatch(slaBenchmarkActions.fetchSLABenchmarkThunk()).unwrap();
-            reduxDispatch(slaBenchmarkActions.normalizeSLABenchmarks());
-
             reduxDispatch(officersActions.normalizeOfficers());
         }
 

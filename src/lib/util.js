@@ -127,6 +127,7 @@ export function registerUser({
     password,
     allUsers,
 }) {
+
     if (
         allUsers === null ||
         (allUsers &&

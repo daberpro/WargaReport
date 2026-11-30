@@ -17,11 +17,11 @@ export const reportType = {
         month: "",
         date: 0,
         year: 0,
-        time: ""
+        time: "",
     },
     details: "",
     evidence: {
-        files: []
+        files: [],
     },
     fillerName: "",
     id: "", // use uuid
@@ -29,7 +29,7 @@ export const reportType = {
         month: "",
         date: 0,
         year: 0,
-        time: ""
+        time: "",
     },
     location: {
         area: "",
@@ -43,23 +43,19 @@ export const reportType = {
     upvote: 0,
 };
 
-
-export const SLAType = {
-    id: "", // use uuid
-    target: 0,
-    escalationTreshold: 0,
-    status: ""
-}
-
 export const categoryType = {
     id: "", // use uuid
     name: "",
     icon: "",
     citizenFacingLabel: "",
     citizenHint: "",
+    sla: {
+        target: 0,
+        status: "",
+        escalationTreshold: 0,
+    },
     agencyId: "", // reference by AgencyType.id
-    SLAId: "" // reference by SLAType.id
-}
+};
 
 export const agencyType = {
     id: "", // use uuid,
@@ -70,10 +66,10 @@ export const agencyType = {
     officeAddress: "",
     averageReponse: 0.0,
     openCases: 0,
-}
+};
 
 export const officerType = {
     id: "", // badgeId
     agencyId: "", // reference AgencyType
     userId: "", // reference by userType.id
-}
+};

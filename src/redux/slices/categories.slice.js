@@ -41,15 +41,6 @@ const categoriesSlice = createSlice({
                         ...prevState.normalizeCategoriesById[payload.id],
                         ...payload,
                     },
-                },
-                normalizeCategoriesBySLAId: {
-                    ...prevState.normalizeCategoriesBySLAId,
-                    [payload.SLAId]: prevState.normalizeCategoriesBySLAId[payload.SLAId].map((d) => {
-                        if (d.SLAId == payload.SLAId) {
-                            return payload;
-                        }
-                        return d;
-                    })
                 }
             };
         },
@@ -63,19 +54,9 @@ const categoriesSlice = createSlice({
                     {},
                 );
 
-                const normalizeBySLAId = {};
-                prevState.categories.forEach((d) => {
-                    if (!Array.isArray(normalizeBySLAId[d.SLAId])) {
-                        normalizeBySLAId[d.SLAId] = [d];
-                        return;
-                    }
-                    normalizeBySLAId[d.SLAId].push(d);
-                });
-
                 return {
                     ...prevState,
                     normalizeCategoriesById: normalizeById,
-                    normalizeCategoriesBySLAId: normalizeBySLAId
                 };
             }
 

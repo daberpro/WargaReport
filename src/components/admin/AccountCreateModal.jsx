@@ -60,26 +60,28 @@ export default function AccountCreatedModal({
                     </dd>
                 </dl>
 
-                <div className="flex flex-col gap-2">
-                    <div className="flex flex-row items-center justify-between">
-                        <span className="font-ibm-plex-mono uppercase text-brand-default text-sm">
-                            Generated Password
+                {password && (
+                    <div className="flex flex-col gap-2">
+                        <div className="flex flex-row items-center justify-between">
+                            <span className="font-ibm-plex-mono uppercase text-brand-default text-sm">
+                                Generated Password
+                            </span>
+                            <button
+                                className="cursor-pointer text-sm font-bold text-brand-primary"
+                                type="button"
+                                onClick={handleCopy}
+                            >
+                                {copied ? "Copied" : "Copy"}
+                            </button>
+                        </div>
+                        <div className="p-4 border border-brand-border rounded-2xl bg-brand-main font-ibm-plex-mono text-sm break-all">
+                            {password}
+                        </div>
+                        <span className="text-xs text-brand-default">
+                            8 characters · uppercase, lowercase, and numbers
                         </span>
-                        <button
-                            className="cursor-pointer text-sm font-bold text-brand-primary"
-                            type="button"
-                            onClick={handleCopy}
-                        >
-                            {copied ? "Copied" : "Copy"}
-                        </button>
                     </div>
-                    <div className="p-4 border border-brand-border rounded-2xl bg-brand-main font-ibm-plex-mono text-sm break-all">
-                        {password}
-                    </div>
-                    <span className="text-xs text-brand-default">
-                        8 characters · uppercase, lowercase, and numbers
-                    </span>
-                </div>
+                )}
 
                 <div className="flex flex-row justify-end">
                     <button

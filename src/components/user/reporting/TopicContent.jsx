@@ -111,11 +111,11 @@ export default function TopicContent() {
                         return (
                             <TopicCard
                                 clickFn={() => {
-                                    setSelectedTopic(data.name);
+                                    setSelectedTopic(data.id);
                                 }}
-                                selected={data.name === selectedTopic}
+                                selected={data.id === selectedTopic}
                                 data={data}
-                                key={data.name}
+                                key={data.id}
                             />
                         );
                     })}

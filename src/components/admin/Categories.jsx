@@ -47,7 +47,7 @@ function PencilIcon() {
 
 export default function Categories() {
 
-    const { slaBenchmarks, categories, agencies } = useSelector(
+    const { categories, agencies } = useSelector(
         (state) => state,
     );
     const reduxDispatch = useDispatch();
@@ -55,10 +55,10 @@ export default function Categories() {
     const schema = YUP.object({
         category: YUP.string().required(),
         agency: YUP.string().required(),
-        sla: YUP.number().min(1).required(),
+        sla: YUP.number().min(1, "SLA cannot be empty minimum value is 1").required(),
         icon: YUP.string().required(),
-        "citizen-facing-label": YUP.string().required(),
-        "citizen-hint": YUP.string().optional(),
+        citizenFacingLabel: YUP.string().required(),
+        citizenHint: YUP.string().optional(),
     });
 
     const {
@@ -74,16 +74,21 @@ export default function Categories() {
     const [isEdit, setIsEdit] = useState(false);
 
     function handleAddOrEdit(data) {
-        reduxDispatch(
-            categoriesActions.addCategory({
+        const newCategoryData = {
             id: crypto.randomUUID(),
             name: data.category,
-            agencyId: "", // reference agencyType
-            SLAId: "", // reference to SLAType
-            citizenFacingLabel: data["citizen-facing-label"],
-            citizenHint: data["citizen-hint"],
+            agencyId: data.agency, // reference agencyType
+            sla: {
+                target: data.sla,
+                status: "ACTIVE",
+                escalationTreshold: 9
+            },
+            citizenFacingLabel: data.citizenFacingLabel,
+            citizenHint: data.citizenHint,
             icon: data.icon
-        }));
+        };
+        reduxDispatch(categoriesActions.addCategory(newCategoryData));
+        reduxDispatch(categoriesActions.normalizeCategories(newCategoryData));
         reset();
     }
 
@@ -94,7 +99,7 @@ export default function Categories() {
                 <div className="flex py-4 items-start justify-between gap-4">
                     <div className="flex flex-col gap-1">
                         <span className="font-ibm-plex-mono text-lg uppercase tracking-widest text-gray-500">
-                            Routing taxonomy ({categories.length})
+                            Routing taxonomy ({categories.categories.length})
                         </span>
                         <p className="font-public-sans text-lg text-gray-500">
                             Categories route new reports to an agency and define
@@ -113,7 +118,7 @@ export default function Categories() {
                 <ul className="overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
                     {categories.categories.map((c) => {
                         const agency = agencies.normalizeAgenciesById[c.agencyId];
-                        const sla = slaBenchmarks.normalizeSLABenchmarksById[c.SLAId];
+                        // const sla = slaBenchmarks.normalizeSLABenchmarksById[c.SLAId];
                         return (
                             <li
                                 key={c.agencyId}
@@ -130,7 +135,7 @@ export default function Categories() {
                                 </div>
 
                                 <div className="flex shrink-0 items-center gap-6 font-ibm-plex-mono text-brand-default">
-                                    <span>{sla.target}h SLA</span>
+                                    <span>{c.sla.target}h SLA</span>
                                     <span className="w-fit text-right">
                                         {c.reports}{" "}
                                         {c.reports === 1 ? "report" : "reports"}
@@ -212,17 +217,12 @@ export default function Categories() {
                             >
                                 SLA Window (Hours)
                             </label>
-                            <select
+                            <input
+                                type="number"
                                 className="p-4 border border-brand-border rounded-2xl outline-0"
                                 {...register("sla")}
                                 id="sla"
-                            >
-                                {
-                                    slaBenchmarks.slaBenchmarks.map((d) => {
-                                        return <option value={d.id} key={"sla-"+d.id}>{d.target} hours (treshold {d.escalationTreshold})</option>
-                                    })
-                                }
-                            </select>
+                                />
                             {errors.sla && (
                                 <span className="text-red-500 w-full text-sm">
                                     {errors.sla.message}
@@ -261,7 +261,7 @@ export default function Categories() {
                         <input
                             placeholder="e.g. Pothole / Sidewalk"
                             className="p-4 border border-brand-border rounded-2xl outline-0"
-                            {...register("citizen-facing-label")}
+                            {...register("citizenFacingLabel")}
                             type="citizen-facing-label"
                             id="citizen-facing-label"
                         />
@@ -281,7 +281,7 @@ export default function Categories() {
                         </label>
                         <textarea
                             className="p-4 border border-brand-border rounded-2xl outline-0"
-                            {...register("citizen-hint")}
+                            {...register("citizenHint")}
                             id="citizen-hint"
                         ></textarea>
                         {errors["citizen-hint"] && (

@@ -71,13 +71,13 @@ export default function Agencies() {
     const [isEdit, setIsEdit] = useState(false);
 
     function handleAgencyData(data) {
-        reduxDispatch(
-            agenciesActions.addNewAgency({
-                id: crypto.randomUUID(),
-                ...data,
-                openCases: 0,
-            }),
-        );
+        const agencyData = {
+            id: crypto.randomUUID(),
+            ...data,
+            openCases: 1,
+        };
+        reduxDispatch(agenciesActions.addNewAgency(agencyData));
+        reduxDispatch(agenciesActions.normalizeAgencies(agencyData));
         reset();
     }
 

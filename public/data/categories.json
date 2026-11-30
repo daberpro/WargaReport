@@ -1,65 +1,65 @@
 [
-  {
-    "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-    "name": "Roads & Transit",
-    "icon": "warning",
-    "citizenFacingLabel": "Pothole / Sidewalk (Trotoar)",
-    "citizenHint": "Laporkan jalan berlubang, trotoar rusak, atau fasilitas transit yang terganggu.",
-    "agencyId": "d1000001-1111-4000-a000-000000000001",
-    "SLAId": "a1b2c3d4-1111-4000-a000-000000000001"
-  },
-  {
-    "id": "c9bf9e57-1685-4c89-bafb-ff5af830be8a",
-    "name": "Water & Sewage",
-    "icon": "water",
-    "citizenFacingLabel": "Water Burst / Pipa Bocor",
-    "citizenHint": "Laporkan kebocoran pipa air bersih, saluran tersumbat, atau genangan air.",
-    "agencyId": "d1000002-2222-4000-a000-000000000002",
-    "SLAId": "a1b2c3d4-2222-4000-a000-000000000002"
-  },
-  {
-    "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
-    "name": "Street Lighting",
-    "icon": "lighting",
-    "citizenFacingLabel": "Dark Street / PJU Padam",
-    "citizenHint": "Laporkan lampu penerangan jalan umum (PJU) yang mati atau berkedip.",
-    "agencyId": "d1000003-3333-4000-a000-000000000003",
-    "SLAId": "a1b2c3d4-3333-4000-a000-000000000003"
-  },
-  {
-    "id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
-    "name": "Sanitation & Waste",
-    "icon": "trash",
-    "citizenFacingLabel": "Trash Pile / Sampah Liar",
-    "citizenHint": "Laporkan tumpukan sampah liar, tempat sampah penuh, atau sampah di aliran sungai.",
-    "agencyId": "d1000004-4444-4000-a000-000000000004",
-    "SLAId": "a1b2c3d4-4444-4000-a000-000000000004"
-  },
-  {
-    "id": "6ec0bd7f-11c0-43da-975e-2a8ad9ebae0b",
-    "name": "Public Parks & Trees",
-    "icon": "tree",
-    "citizenFacingLabel": "Hazardous Tree / Rawan Tumbang",
-    "citizenHint": "Laporkan pohon tumbang, dahan rawan patah, atau kerusakan fasilitas taman kota.",
-    "agencyId": "d1000005-5555-4000-a000-000000000005",
-    "SLAId": "a1b2c3d4-5555-4000-a000-000000000005"
-  },
-  {
-    "id": "710b962e-041c-11e1-9234-0123456789ab",
-    "name": "Noise & Disturbance",
-    "icon": "sound",
-    "citizenFacingLabel": "Late-night Noise / Ketertiban",
-    "citizenHint": "Laporkan kebisingan larut malam atau gangguan ketertiban umum di lingkungan sekitar.",
-    "agencyId": "d1000006-6666-4000-a000-000000000006",
-    "SLAId": "a1b2c3d4-6666-4000-a000-000000000006"
-  },
-  {
-    "id": "3d813cbb-47fb-32ba-91df-831e1593ac29",
-    "name": "Building & Zoning",
-    "icon": "building",
-    "citizenFacingLabel": "Unsafe Construction / Bangunan",
-    "citizenHint": "Laporkan konstruksi bangunan yang membahayakan atau pelanggaran tata ruang.",
-    "agencyId": "d1000007-7777-4000-a000-000000000007",
-    "SLAId": "a1b2c3d4-7777-4000-a000-000000000007"
-  }
+    {
+        "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+        "name": "Roads & Transit",
+        "icon": "warning",
+        "citizenFacingLabel": "Pothole / Sidewalk (Trotoar)",
+        "citizenHint": "Laporkan jalan berlubang, trotoar rusak, atau fasilitas transit yang terganggu.",
+        "sla": { "target": 48, "status": "ACTIVE", "escalationTreshold": 12 },
+        "agencyId": "d1000001-1111-4000-a000-000000000001"
+    },
+    {
+        "id": "c9bf9e57-1685-4c89-bafb-ff5af830be8a",
+        "name": "Water & Sewage",
+        "icon": "water",
+        "citizenFacingLabel": "Water Burst / Pipa Bocor",
+        "citizenHint": "Laporkan kebocoran pipa air bersih, saluran tersumbat, atau genangan air.",
+        "sla": { "target": 24, "status": "ACTIVE", "escalationTreshold": 6 },
+        "agencyId": "d1000002-2222-4000-a000-000000000002"
+    },
+    {
+        "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+        "name": "Street Lighting",
+        "icon": "lighting",
+        "citizenFacingLabel": "Dark Street / PJU Padam",
+        "citizenHint": "Laporkan lampu penerangan jalan umum (PJU) yang mati atau berkedip.",
+        "sla": { "target": 72, "status": "ACTIVE", "escalationTreshold": 18 },
+        "agencyId": "d1000003-3333-4000-a000-000000000003"
+    },
+    {
+        "id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+        "name": "Sanitation & Waste",
+        "icon": "trash",
+        "citizenFacingLabel": "Trash Pile / Sampah Liar",
+        "citizenHint": "Laporkan tumpukan sampah liar, tempat sampah penuh, atau sampah di aliran sungai.",
+        "sla": { "target": 36, "status": "ACTIVE", "escalationTreshold": 9 },
+        "agencyId": "d1000004-4444-4000-a000-000000000004"
+    },
+    {
+        "id": "6ec0bd7f-11c0-43da-975e-2a8ad9ebae0b",
+        "name": "Public Parks & Trees",
+        "icon": "tree",
+        "citizenFacingLabel": "Hazardous Tree / Rawan Tumbang",
+        "citizenHint": "Laporkan pohon tumbang, dahan rawan patah, atau kerusakan fasilitas taman kota.",
+        "sla": { "target": 48, "status": "ACTIVE", "escalationTreshold": 12 },
+        "agencyId": "d1000005-5555-4000-a000-000000000005"
+    },
+    {
+        "id": "710b962e-041c-11e1-9234-0123456789ab",
+        "name": "Noise & Disturbance",
+        "icon": "sound",
+        "citizenFacingLabel": "Late-night Noise / Ketertiban",
+        "citizenHint": "Laporkan kebisingan larut malam atau gangguan ketertiban umum di lingkungan sekitar.",
+        "sla": { "target": 48, "status": "ACTIVE", "escalationTreshold": 12 },
+        "agencyId": "d1000006-6666-4000-a000-000000000006"
+    },
+    {
+        "id": "3d813cbb-47fb-32ba-91df-831e1593ac29",
+        "name": "Building & Zoning",
+        "icon": "building",
+        "citizenFacingLabel": "Unsafe Construction / Bangunan",
+        "citizenHint": "Laporkan konstruksi bangunan yang membahayakan atau pelanggaran tata ruang.",
+        "sla": { "target": 72, "status": "ACTIVE", "escalationTreshold": 18 },
+        "agencyId": "d1000007-7777-4000-a000-000000000007"
+    }
 ]

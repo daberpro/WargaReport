@@ -2,17 +2,12 @@ import { Link, ScrollRestoration } from "react-router";
 import ModalContainer from "./ModalContainer";
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import { allTopics } from "../../lib/constants";
 import { reportType } from "../../redux/types";
 import * as YUP from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
 function EscalationRowContent(props) {
-
-    const topic = allTopics.find((d) => {
-        return d.topic == props.topic;
-    });
     return (
         <tr className="bg-white">
             <td className="px-4 py-3 align-middle">
@@ -20,9 +15,9 @@ function EscalationRowContent(props) {
                 <span className="text-xs text-gray-500">{props.id}</span>
             </td>
             <td className="px-4 py-3 align-middle">
-                <span className="block">{topic?.title}</span>
+                <span className="block">{props.category.name}</span>
                 <span className="block text-xs text-gray-500">
-                    {props.agencies}
+                    {props.agency.agencyName}
                 </span>
             </td>
             <td className="px-4 py-3 align-middle font-ibm-plex-mono text-sm">
@@ -45,17 +40,22 @@ function EscalationRowContent(props) {
 }
 
 export default function EscalationDesk() {
+    const [selecetedData, setSelectedData] = useState({});
 
     const schema = YUP.object({
         category: YUP.string().required(),
         agency: YUP.string().required(),
         priority: YUP.string().required(),
         sla: YUP.number().min(1).required(),
-        note: YUP.string().optional()
+        note: YUP.string().optional(),
     });
 
-    const { register, formState: {errors}, handleSubmit } = useForm({
-        resolver: yupResolver(schema)
+    const {
+        register,
+        formState: { errors },
+        handleSubmit,
+    } = useForm({
+        resolver: yupResolver(schema),
     });
 
     const data = useSelector((state) => state);
@@ -138,15 +138,25 @@ export default function EscalationDesk() {
                             </thead>
                             <tbody>
                                 {data.reports.reports.map((report, i) => {
+                                    const category =
+                                        data.categories.normalizeCategoriesById[
+                                            report.topic
+                                        ];
+                                    const agency = data.agencies.normalizeAgenciesById[category.agencyId];
                                     return (
                                         <EscalationRowContent
                                             key={"escalation-row-" + i}
                                             setShowModal={(arg) => {
+                                                setSelectedData({
+                                                    category,
+                                                    agency,
+                                                });
                                                 setSelectedReport(report);
                                                 setShowModal(arg);
                                             }}
+                                            agency={agency}
+                                            category={category}
                                             {...report}
-                                            agencies=""
                                         />
                                     );
                                 })}
@@ -162,7 +172,10 @@ export default function EscalationDesk() {
                 showModalFn={setShowModal}
                 subtitle={"Verify incoming report"}
             >
-                <form onSubmit={handleSubmit(escalateReport)} className="flex overflow-y-auto scrollbar-thin flex-col gap-4">
+                <form
+                    onSubmit={handleSubmit(escalateReport)}
+                    className="flex overflow-y-auto scrollbar-thin flex-col gap-4"
+                >
                     <div className="rounded-2xl bg-brand-main gap-2 flex flex-col border-dashed border p-4 border-brand-border">
                         <span className="text-brand-primary uppercase font-ibm-plex-mono">
                             {selectedReport.id}
@@ -193,7 +206,10 @@ export default function EscalationDesk() {
                             {selectedReport.dateCreation?.date},{" "}
                             {selectedReport.dateCreation?.time}
                         </span>
-                        <Link to={"/track/detail/"+selectedReport.id} className="text-brand-primary font-semibold text-lg">
+                        <Link
+                            to={"/track/detail/" + selectedReport.id}
+                            className="text-brand-primary font-semibold text-lg"
+                        >
                             Open full case record →
                         </Link>
                     </div>
@@ -211,12 +227,13 @@ export default function EscalationDesk() {
                             Category
                         </label>
                         <select
+                            defaultValue={selecetedData.category?.id}
                             {...register("category")}
                             className="p-4 border border-brand-border rounded-2xl outline-0"
                             id="category"
                         >
-                            {allTopics.map((d) => {
-                                return <option key={d.title}>{d.title}</option>;
+                            {data.categories.categories.map((d) => {
+                                return <option value={d.id} key={d.id}>{d.name}</option>;
                             })}
                         </select>
                         {errors.category && (
@@ -234,13 +251,16 @@ export default function EscalationDesk() {
                             Route to agency
                         </label>
                         <select
+                            defaultValue={selecetedData.agency?.id}
                             {...register("agency")}
                             className="p-4 border border-brand-border rounded-2xl outline-0"
                             id="agency"
                         >
-                            <option>
-                                Satpol PP Provinsi DKI Jakarta (Public Order)
-                            </option>
+                            {data.agencies.agencies.map((d) => {
+                                return (
+                                    <option value={d.id} key={d.id}>{d.agencyName}</option>
+                                );
+                            })}
                         </select>
                         {errors.agency && (
                             <span className="text-red-500 w-full text-sm">
@@ -278,6 +298,7 @@ export default function EscalationDesk() {
                                 SLA window (hours)
                             </label>
                             <input
+                                defaultValue={selecetedData.category?.sla?.target}
                                 {...register("sla")}
                                 className="p-4 border border-brand-border rounded-2xl outline-0"
                                 type="number"

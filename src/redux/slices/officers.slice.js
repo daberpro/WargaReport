@@ -12,8 +12,8 @@ const officerSlice = createSlice({
                 ...prevState,
                 normalizeOfficersById: {
                     ...prevState.normalizeOfficersById,
-                    [payload.id]: {
-                        ...prevState.normalizeOfficersById[payload.id],
+                    [payload.userId]: {
+                        ...prevState.normalizeOfficersById[payload.userId],
                         ...payload,
                     },
                 },
@@ -38,7 +38,7 @@ const officerSlice = createSlice({
                 ...prevState,
                 normalizeOfficersById: {
                     ...prevState.normalizeOfficersById,
-                    [payload.id]: {
+                    [payload.userId]: {
                         ...payload,
                     },
                 },

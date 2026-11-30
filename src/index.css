@@ -29,6 +29,12 @@
   --font-ibm-plex-mono: "IBM Plex Mono", monospace;
 }
 
+@layer base {
+    *{
+        @apply outline-0;
+    }
+}
+
 @utility font-fraunces {
   font-optical-sizing: auto;
   font-style: normal;

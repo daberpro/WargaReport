@@ -7,7 +7,6 @@ export default function ModalPopup({
 }) {
     return (
         <div
-            onClick={() => showModalFn(false)}
             className={
                 "fixed inset-0 z-20 flex items-center justify-center p-4 transition-all duration-300 " +
                 (show

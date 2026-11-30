@@ -6,7 +6,6 @@ import reportsReducer from "./slices/reports.slice.js";
 import officersReducer from "./slices/officers.slice.js";
 import categoriesReducer from "./slices/categories.slice.js";
 import agenciesReducer from "./slices/agencies.slice.js";
-import slaBenchmarkReducer from "./slices/sla.benchmark.slice.js";
 import { PAUSE, PERSIST, REHYDRATE, PURGE, REGISTER, FLUSH } from "redux-persist/lib/constants.js";
 
 const storage = {
@@ -27,8 +26,7 @@ const store = configureStore({
         categories: categoriesReducer,
         agencies: agenciesReducer,
         officers: officersReducer,
-        reports: reportsReducer,
-        slaBenchmarks: slaBenchmarkReducer
+        reports: reportsReducer
     }),
     middleware(getDefaultMiddleware) {
         return getDefaultMiddleware({

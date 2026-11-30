@@ -2,7 +2,7 @@ import { useSelector } from "react-redux";
 import { ScrollRestoration } from "react-router";
 
 export default function SLABenchmark() {
-    const { slaBenchmarks, categories, agencies } = useSelector(
+    const { categories, agencies } = useSelector(
         (state) => state,
     );
     return (
@@ -27,14 +27,11 @@ export default function SLABenchmark() {
                         <span className="text-right">Status</span>
                     </div>
 
-                    {slaBenchmarks.slaBenchmarks.map((w) => {
-                        const category =
-                            categories.normalizeCategoriesBySLAId[w.id][0];
-                        const agency =
-                            agencies.normalizeAgenciesById[category.agencyId];
+                    {categories.categories.map((category) => {
+                        const agency = agencies.normalizeAgenciesById[category.agencyId];
                         return (
                             <div
-                                key={w.id}
+                                key={category.id}
                                 className="grid grid-cols-[18%_1fr_12%_18%_12%] items-center gap-4 px-6 py-4 border-b border-brand-border last:border-b-0 font-public-sans text-brand-default"
                             >
                                 <span className="font-semibold">
@@ -44,20 +41,20 @@ export default function SLABenchmark() {
                                     {agency.agencyName}
                                 </span>
                                 <span className="font-ibm-plex-mono font-semibold text-emerald-800">
-                                    {w.target} hours
+                                    {category.sla.target} hours
                                 </span>
                                 <span className="font-ibm-plex-mono text-gray-500">
-                                    {w.escalationTreshold} (warning)
+                                    {category.sla.escalationTreshold} (warning)
                                 </span>
                                 <span className="flex justify-end">
                                     <span
                                         className={`rounded-full border px-3 py-0.5 font-ibm-plex-mono text-[10px] uppercase tracking-wider ${
-                                            w.status.toLowerCase() == "active"
+                                            category.sla.status.toLowerCase() == "active"
                                                 ? "border-emerald-200 bg-emerald-100 text-emerald-800"
                                                 : "border-brand-border bg-black/5 text-gray-500"
                                         }`}
                                     >
-                                        {w.status}
+                                        {category.sla.status}
                                     </span>
                                 </span>
                             </div>

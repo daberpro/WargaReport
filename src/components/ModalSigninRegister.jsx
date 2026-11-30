@@ -275,6 +275,7 @@ function RegisterForm() {
         });
         if (readyToDataData) {
             reduxDispatch(usersActions.registerUser(readyToDataData));
+            setFailed(false);
             reset();
             return;
         }
