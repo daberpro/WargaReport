@@ -24,7 +24,7 @@ export default function DetailReportPage() {
 
     return (
         <>
-            <div className="flex mb-6 w-[90%] items-center justify-between">
+            <div className="flex mb-6 w-[90%] items-center justify-between flex-wrap gap-2">
                 <button onClick={() => {
                     navigate(-1);
                 }} className="bg-transparent cursor-pointer text-brand-primary gap-2 font-public-sans outline-none border-0 px-4 py-2 text-base flex items-center justify-center flex-row">
@@ -113,10 +113,10 @@ export default function DetailReportPage() {
                 </button>
             </div>
 
-            <div className="flex items-start gap-4 justify-center flex-row w-[90%]">
-                <div className="w-[70%] h-fit flex items-center justify-start flex-col gap-4">
-                    <div className="bg-brand-third w-full border border-brand-border p-8 rounded-xl flex items-center justify-center flex-col gap-4">
-                        <div className="flex w-full items-center justify-between flex-row gap-4">
+            <div className="flex items-start gap-6 justify-center flex-col lg:flex-row w-[90%]">
+                <div className="w-full lg:w-[70%] h-fit flex items-center justify-start flex-col gap-4">
+                    <div className="bg-brand-third w-full border border-brand-border p-4 sm:p-6 lg:p-8 rounded-xl flex items-center justify-center flex-col gap-4">
+                        <div className="flex w-full items-start sm:items-center justify-between flex-wrap flex-row gap-3 sm:gap-4">
                             <StatusBadge status={reportStatus} />
                             <div className="w-fit flex items-center justify-center gap-2">
                                 <svg
@@ -203,7 +203,7 @@ export default function DetailReportPage() {
                             </div>
                         </div>
                         <div className="flex w-full flex-col items-center justify-center gap-4 pb-4 border-b border-b-brand-border">
-                            <span className="font-fraunces w-full font-600 text-[2rem]">
+                            <span className="font-fraunces w-full font-600 text-2xl sm:text-3xl lg:text-[2rem]">
                                 {report.title || ""}
                             </span>
                             <p className="font-public-sans w-full text-brand-default text-base leading-6">
@@ -214,36 +214,36 @@ export default function DetailReportPage() {
                             <span className="font-ibm-plex-mono uppercase text-base text-brand-default w-full">
                                 Resolution Pipeline
                             </span>
-                            <div className="w-full justify-between flex items-center flex-row gap-4">
-                                <div className="border border-brand-primary w-1/4 h-24 bg-brand-secondary rounded-xl p-6 flex items-center justify-center gap-2 flex-col">
+                            <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                                <div className="border border-brand-primary w-full min-h-24 bg-brand-secondary rounded-xl p-4 sm:p-6 flex items-center justify-center gap-2 flex-col">
                                     <span className="font-ibm-plex-mono font-400 text-base text-brand-primary">
                                         01
                                     </span>
-                                    <span className="text-base font-public-sans font-600 text-brand-primary text-center">
+                                    <span className="text-sm sm:text-base font-public-sans font-600 text-brand-primary text-center">
                                         Submitted
                                     </span>
                                 </div>
-                                <div className="border border-brand-primary w-1/4 h-24 bg-brand-secondary rounded-xl p-6 flex items-center justify-center gap-2 flex-col">
+                                <div className="border border-brand-primary w-full min-h-24 bg-brand-secondary rounded-xl p-4 sm:p-6 flex items-center justify-center gap-2 flex-col">
                                     <span className="font-ibm-plex-mono font-400 text-base text-brand-primary">
                                         02
                                     </span>
-                                    <span className="text-base font-public-sans font-600 text-center text-brand-primary">
+                                    <span className="text-sm sm:text-base font-public-sans font-600 text-center text-brand-primary">
                                         Verified by WargaReport
                                     </span>
                                 </div>
-                                <div className="border border-brand-border bg-brand-light-orange-secondary w-1/4 rounded-xl h-24 p-6 flex items-center justify-center gap-2 flex-col">
+                                <div className="border border-brand-border bg-brand-light-orange-secondary w-full rounded-xl min-h-24 p-4 sm:p-6 flex items-center justify-center gap-2 flex-col">
                                     <span className="font-ibm-plex-mono font-400 text-base text-brand-default">
                                         03
                                     </span>
-                                    <span className="text-brand-default text-base font-public-sans font-600 text-center">
+                                    <span className="text-brand-default text-sm sm:text-base font-public-sans font-600 text-center">
                                         Dispatched to Agency
                                     </span>
                                 </div>
-                                <div className="border border-brand-border bg-brand-light-orange-secondary w-1/4 rounded-xl h-24 p-6 flex items-center justify-center gap-2 flex-col">
+                                <div className="border border-brand-border bg-brand-light-orange-secondary w-full rounded-xl min-h-24 p-4 sm:p-6 flex items-center justify-center gap-2 flex-col">
                                     <span className="font-ibm-plex-mono font-400 text-base text-brand-default">
                                         04
                                     </span>
-                                    <span className="text-brand-default text-base font-public-sans font-600 text text-center">
+                                    <span className="text-brand-default text-sm sm:text-base font-public-sans font-600 text text-center">
                                         Fixed & Verified
                                     </span>
                                 </div>
@@ -261,7 +261,7 @@ export default function DetailReportPage() {
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4 w-full py-4 pr-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full py-4">
                         {report.evidence?.files?.map((data, i) => {
                             return <MediaCard showDeleteIcon={false} {...data} key={"media-" + i} />;
                         })}
@@ -279,8 +279,8 @@ export default function DetailReportPage() {
 
                     <div className="flex items-center justify-center w-full flex-col">
                         <div className="w-full flex items-start justify-center flex-col">
-                            <div className="flex items-center justify-start gap-4 w-full">
-                                <div className="p-2 w-8 h-8 flex items-center justify-center rounded-full border border-brand-border bg-brand-third">
+                            <div className="flex items-center justify-start flex-wrap gap-3 sm:gap-4 w-full">
+                                <div className="p-2 w-8 h-8 shrink-0 flex items-center justify-center rounded-full border border-brand-border bg-brand-third">
                                     <svg
                                         className="text-brand-primary text-lg"
                                         width="1em"
@@ -346,8 +346,8 @@ export default function DetailReportPage() {
                                     </span>
                                 </div>
                             </div>
-                            <div className="w-full py-4 ml-4 border-l border-l-brand-default px-8 flex items-start justify-center flex-col gap-2">
-                                <div className="flex items-center justify-start gap-4 w-full">
+                            <div className="w-full py-4 ml-4 border-l border-l-brand-default pl-4 sm:pl-8 pr-2 sm:pr-4 flex items-start justify-center flex-col gap-2">
+                                <div className="flex items-start sm:items-center justify-start gap-1 sm:gap-4 w-full flex-col sm:flex-row">
                                     <span className="font-public-sans text-base font-400">
                                         Fahrul Septiana
                                     </span>
@@ -366,8 +366,8 @@ export default function DetailReportPage() {
                         </div>
 
                         <div className="w-full flex items-start justify-center flex-col">
-                            <div className="flex items-center justify-start gap-4 w-full">
-                                <div className="p-2 w-8 h-8 flex items-center justify-center rounded-full border border-brand-border bg-brand-third">
+                            <div className="flex items-center justify-start flex-wrap gap-3 sm:gap-4 w-full">
+                                <div className="p-2 w-8 h-8 shrink-0 flex items-center justify-center rounded-full border border-brand-border bg-brand-third">
                                     <svg
                                         className="text-brand-primary"
                                         width="1em"
@@ -510,8 +510,8 @@ export default function DetailReportPage() {
                                     </span>
                                 </div>
                             </div>
-                            <div className="w-full py-4 ml-4 border-l border-l-brand-default px-8 flex items-start justify-center flex-col gap-2">
-                                <div className="flex items-center justify-start gap-4 w-full">
+                            <div className="w-full py-4 ml-4 border-l border-l-brand-default pl-4 sm:pl-8 pr-2 sm:pr-4 flex items-start justify-center flex-col gap-2">
+                                <div className="flex items-start sm:items-center justify-start gap-1 sm:gap-4 w-full flex-col sm:flex-row">
                                     <span className="font-public-sans text-base font-400">
                                         WargaReport Civic Router
                                     </span>
@@ -531,8 +531,8 @@ export default function DetailReportPage() {
                         </div>
 
                         <div className="w-full flex items-start justify-center flex-col">
-                            <div className="flex items-center justify-start gap-4 w-full">
-                                <div className="p-2 w-8 h-8 flex items-center justify-center rounded-full border border-brand-border bg-brand-third">
+                            <div className="flex items-center justify-start flex-wrap gap-3 sm:gap-4 w-full">
+                                <div className="p-2 w-8 h-8 shrink-0 flex items-center justify-center rounded-full border border-brand-border bg-brand-third">
                                     <svg
                                         className="text-brand-primary"
                                         width="1em"
@@ -597,8 +597,8 @@ export default function DetailReportPage() {
                                     </span>
                                 </div>
                             </div>
-                            <div className="w-full py-4 ml-4 border-l border-l-brand-default px-8 flex items-start justify-center flex-col gap-2">
-                                <div className="flex items-center justify-start gap-4 w-full">
+                            <div className="w-full py-4 ml-4 border-l border-l-brand-default pl-4 sm:pl-8 pr-2 sm:pr-4 flex items-start justify-center flex-col gap-2">
+                                <div className="flex items-start sm:items-center justify-start gap-1 sm:gap-4 w-full flex-col sm:flex-row">
                                     <span className="font-public-sans text-base font-400">
                                         Hendra Kurniawan
                                     </span>
@@ -618,13 +618,13 @@ export default function DetailReportPage() {
                     </div>
                 </div>
 
-                <div className="w-1/3 bg-brand-third border border-brand-border rounded-xl p-8 h-fit">
+                <div className="w-full lg:w-1/3 bg-brand-third border border-brand-border rounded-xl p-5 sm:p-8 h-fit">
                     <div className="w-full flex items-start justify-center flex-col bg-brand-third rounded-xl gap-4half">
                         <div className="flex w-full items-start justify-start flex-col gap-2 pb-4 border-b border-b-brand-border">
                             <span className="font-ibm-plex-mono font-400 text-brand-default text-lg">
                                 Tracking Code
                             </span>
-                            <span className="font-public-sans text-lg text-brand-primary font-600 text-[2rem]">
+                            <span className="font-public-sans text-brand-primary font-600 text-2xl sm:text-[2rem] break-all">
                                 {report.id || ""}
                             </span>
                         </div>

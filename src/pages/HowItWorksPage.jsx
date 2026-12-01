@@ -6,18 +6,18 @@ export default function HowItWorksPage(){
 
             <div className="w-full h-fit flex flex-col items-start justify-center">
 
-                <div className="w-full flex items-start justify-center p-6 flex-col gap-4">
+                <div className="w-full flex items-start justify-center px-0 py-4 sm:p-6 flex-col gap-4">
                     <span className="uppercase text-brand-default text-base">Citizen Help</span>
-                    <h1 className="font-fraunces font-extrabold text-[3.5rem]">How WargaReport Works</h1>
-                    <p className="font-public-sans line-h-8 font-400 text-brand-default text-lg">
-                        Everything you need to know about reporting civic issues, public countdown<br />
+                    <h1 className="font-fraunces font-extrabold text-3xl sm:text-4xl lg:text-[3.5rem] leading-tight">How WargaReport Works</h1>
+                    <p className="font-public-sans leading-7 sm:leading-8 font-400 text-brand-default text-base sm:text-lg">
+                        Everything you need to know about reporting civic issues, public countdown<br className="hidden sm:inline" />
                         timers, and tracking city fixes.
                     </p>
                 </div>
 
-                <div className="w-full h-fit max-lg:flex-col flex flex-row items-start justify-center">
+                <div className="w-full h-fit max-lg:flex-col flex flex-row items-start justify-center gap-6 lg:gap-0">
                     <div
-                        className="w-1/2 max-lg:w-full p-6 gap-4 items-start justify-center flex-col flex">
+                        className="w-1/2 max-lg:w-full px-0 py-4 sm:p-6 gap-4 items-start justify-center flex-col flex">
                         <span
                             className="font-ibm-plex-mono w-full font-400 uppercase text-base text-brand-default">Frequently
                             Asked Questions</span>
@@ -88,53 +88,53 @@ export default function HowItWorksPage(){
                     </div>
 
                     <div
-                        className="w-1/2 max-lg:w-full flex items-start flex-col justify-start h-fit p-6 gap-4">
+                        className="w-1/2 max-lg:w-full flex items-start flex-col justify-start h-fit px-0 py-4 sm:p-6 gap-4">
                         <div
-                            className="bg-brand-third p-6 border border-brand-border flex items-start justify-center gap-4 flex-col w-full rounded-xl">
+                            className="bg-brand-third p-4 sm:p-6 border border-brand-border flex items-start justify-center gap-4 flex-col w-full rounded-xl">
                             <span
                                 className="font-ibm-plex-mono w-full font-400 uppercase text-base text-brand-default">Status
                                 Meanings</span>
                             <span className="text-lg font-600 font-fraunces">What does each status mean?</span>
                             <div className="w-full flex items-center justify-center gap-4 flex-col">
 
-                                <div className="w-full flex justify-start items-center flex-row gap-2">
+                                <div className="w-full flex justify-start items-start sm:items-center flex-col sm:flex-row gap-2 sm:gap-3">
                                     <StatusBadge status="submitted" />
                                     <span className="text-brand-default">Your report was submitted and received by our
                                         intake
                                         router.</span>
                                 </div>
 
-                                <div className="w-full flex justify-start items-center flex-row gap-2">
+                                <div className="w-full flex justify-start items-start sm:items-center flex-col sm:flex-row gap-2 sm:gap-3">
                                     <StatusBadge status="received"/>
                                     <span className="text-brand-default">Verified by WargaReport and queued for agency
                                         dispatch.</span>
                                 </div>
 
-                                <div className="w-full flex justify-start items-center flex-row gap-2">
+                                <div className="w-full flex justify-start items-start sm:items-center flex-col sm:flex-row gap-2 sm:gap-3">
                                     <StatusBadge status="in riview" />
                                     <span className="text-brand-default">Agency coordinators are assessing field safety and
                                         equipment.</span>
                                 </div>
 
-                                <div className="w-full flex justify-start items-center flex-row gap-2">
+                                <div className="w-full flex justify-start items-start sm:items-center flex-col sm:flex-row gap-2 sm:gap-3">
                                     <StatusBadge status="assigned" />
                                     <span className="text-brand-default">A field crew or technician is dispatched to the
                                         street.</span>
                                 </div>
 
-                                <div className="w-full flex justify-start items-center flex-row gap-2">
+                                <div className="w-full flex justify-start items-start sm:items-center flex-col sm:flex-row gap-2 sm:gap-3">
                                     <StatusBadge status="awaiting info"/>
                                     <span className="text-brand-default">Inspector needs clarification or an updated
                                         photo.</span>
                                 </div>
 
-                                <div className="w-full flex justify-start items-center flex-row gap-2">
+                                <div className="w-full flex justify-start items-start sm:items-center flex-col sm:flex-row gap-2 sm:gap-3">
                                     <StatusBadge status="resolved"/>
                                     <span className="text-brand-default">Physical fix completed and inspection statement
                                         published.</span>
                                 </div>
 
-                                <div className="w-full flex justify-start items-center flex-row gap-2">
+                                <div className="w-full flex justify-start items-start sm:items-center flex-col sm:flex-row gap-2 sm:gap-3">
                                     <StatusBadge status="closed"/>
                                     <span className="text-brand-default">Case completed and archived.</span>
                                 </div>

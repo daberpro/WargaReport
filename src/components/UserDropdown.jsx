@@ -2,7 +2,11 @@ import { useState } from "react";
 import UserDropdownSubmenu from "./UserDropdownSubmenu"; // Sesuaikan path import
 
 export default function UserDropdownMenu(props) {
-    const { fullname = "User Name", email = "user@example.com", parentCallback = () => { } } = props;
+    const {
+        fullname = "User Name",
+        email = "user@example.com",
+        parentCallback = () => {},
+    } = props;
     const [isOpen, setIsOpen] = useState(false);
 
     const initials =
@@ -20,12 +24,16 @@ export default function UserDropdownMenu(props) {
                 parentCallback(!isOpen);
             }}
         >
-            <div className="w-10 h-10 flex items-center justify-center bg-brand-secondary text-brand-primary font-public-sans font-semibold text-base rounded-2xl">
-                {initials}
+            <div className="w-10 h-10 shrink-0 flex items-center justify-center bg-brand-secondary text-brand-primary font-public-sans font-semibold text-base rounded-full">
+                {props.avatar && props.avatar?.length > 0 ? (
+                    <img src={props.avatar} alt="" />
+                ) : (
+                    initials
+                )}
             </div>
 
-            <div className="flex flex-col items-start justify-center">
-                <span className="font-public-sans font-semibold text-base text-brand-default">
+            <div className="flex flex-col items-start justify-center min-w-0">
+                <span className="font-public-sans font-semibold text-sm sm:text-base text-brand-default truncate max-w-32 sm:max-w-none">
                     {fullname}
                 </span>
                 <span className="font-ibm-plex-mono text-brand-primary text-xs">

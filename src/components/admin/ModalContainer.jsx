@@ -1,8 +1,12 @@
 
 export default function ModalContainer({children, title, subtitle, show, showModalFn}) {
   return (
-      <div className={"flex justify-end h-screen fixed z-20 top-0 overflow-hidden transition-all duration-300 " + (show? "w-full left-0 bg-black/25" : "w-[0%] left-full bg-black/0")}>
-          <div className="w-120 bg-brand-third *:p-4 flex flex-col">
+      <div target="bg" onClick={(e) => {
+          if (e.target.hasAttribute("target")) {
+              showModalFn(false)
+          }
+      }} className={"flex justify-end h-screen fixed z-20 top-0 overflow-hidden transition-all duration-300 " + (show ? "w-full left-0 bg-black/25" : "w-[0%] left-full bg-black/0")}>
+          <div className="w-full max-w-120 bg-brand-third *:p-4 flex flex-col">
               <div className="w-full border-b border-b-brand-border flex flex-col bg-brand-main">
                   <div className="flex justify-between w-full">
                       <span className="font-ibm-plex-mono text-sm uppercase text-brand-default">

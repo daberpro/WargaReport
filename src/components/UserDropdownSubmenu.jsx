@@ -21,7 +21,7 @@ export default function UserDropdownSubmenu({
     return (
         <div
             className={`
-        absolute w-80 left-0 bg-brand-third border-brand-border border rounded-xl h-fit
+        absolute w-72 sm:w-80 max-w-[calc(100vw-2rem)] left-0 lg:left-auto lg:right-0 bg-brand-third border-brand-border border rounded-xl h-fit
         top-[calc(100%+1rem)] flex-col items-center justify-center z-50
         ${isOpen ? "flex" : "hidden"}
       `}

@@ -8,7 +8,7 @@ export default function StatusBadge({ status }) {
   switch (status) {
     case "submitted":
       return (
-        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-border bg-brand-light-orange-secondary p-2 text-brand-default">
+        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-border bg-brand-light-orange-secondary px-3 py-1.5 text-brand-default whitespace-nowrap shrink-0">
           <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clipPath="url(#clip0_2_833)">
               <path d="M10.5 6C10.5 8.48528 8.48528 10.5 6 10.5C3.51472 10.5 1.5 8.48528 1.5 6C1.5 3.51472 3.51472 1.5 6 1.5C8.48528 1.5 10.5 3.51472 10.5 6Z" strokeLinecap="round" strokeLinejoin="round" stroke="#4C5B52" />
@@ -26,7 +26,7 @@ export default function StatusBadge({ status }) {
 
     case "received":
       return (
-        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-primary bg-brand-secondary p-2 text-brand-primary">
+        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-primary bg-brand-secondary px-3 py-1.5 text-brand-primary whitespace-nowrap shrink-0">
           <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clipPath="url(#clip0_2_840)">
               <g clipPath="url(#clip1_2_840)">
@@ -49,7 +49,7 @@ export default function StatusBadge({ status }) {
 
     case "in riview":
       return (
-        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-orange bg-brand-orange-secondary p-2 text-brand-orange">
+        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-orange bg-brand-orange-secondary px-3 py-1.5 text-brand-orange whitespace-nowrap shrink-0">
           <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M9 5.5C9 7.433 7.433 9 5.5 9C3.567 9 2 7.433 2 5.5C2 3.567 3.567 2 5.5 2C7.433 2 9 3.567 9 5.5Z" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" />
             <path d="M10.5 10.5L8.35 8.34998" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" />
@@ -60,7 +60,7 @@ export default function StatusBadge({ status }) {
 
     case "assigned":
       return (
-        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-blue bg-brand-blue-secondary p-2 text-brand-blue">
+        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-blue bg-brand-blue-secondary px-3 py-1.5 text-brand-blue whitespace-nowrap shrink-0">
           <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clipPath="url(#clip0_2_854)">
               <g clipPath="url(#clip1_2_854)">
@@ -84,7 +84,7 @@ export default function StatusBadge({ status }) {
 
     case "awaiting info":
       return (
-        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-orange bg-brand-orange-secondary p-2 text-brand-orange">
+        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-orange bg-brand-orange-secondary px-3 py-1.5 text-brand-orange whitespace-nowrap shrink-0">
           <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clipPath="url(#clip0_2_862)">
               <path d="M10.5 6C10.5 8.48528 8.48528 10.5 6 10.5C3.51472 10.5 1.5 8.48528 1.5 6C1.5 3.51472 3.51472 1.5 6 1.5C8.48528 1.5 10.5 3.51472 10.5 6Z" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" />
@@ -103,7 +103,7 @@ export default function StatusBadge({ status }) {
 
     case "resolved":
       return (
-        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-primary bg-brand-secondary p-2 text-brand-primary">
+        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-primary bg-brand-secondary px-3 py-1.5 text-brand-primary whitespace-nowrap shrink-0">
           <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clipPath="url(#clip0_2_870)">
               <g clipPath="url(#clip1_2_870)">
@@ -126,7 +126,7 @@ export default function StatusBadge({ status }) {
 
     case "closed":
       return (
-        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-border bg-brand-light-orange-secondary p-2 text-brand-default">
+        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-border bg-brand-light-orange-secondary px-3 py-1.5 text-brand-default whitespace-nowrap shrink-0">
           <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clipPath="url(#clip0_2_877)">
               <path d="M2 2H10C10.2761 2 10.5 2.22386 10.5 2.5V3.5C10.5 3.77614 10.2761 4 10 4H2C1.72386 4 1.5 3.77614 1.5 3.5V2.5C1.5 2.22386 1.72386 2 2 2Z" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" />
@@ -145,7 +145,7 @@ export default function StatusBadge({ status }) {
 
     default:
       return (
-        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-border bg-brand-third p-2 text-brand-default">
+        <div className="flex items-center justify-center gap-2 rounded-4xl border border-brand-border bg-brand-third px-3 py-1.5 text-brand-default whitespace-nowrap shrink-0">
           <span className="font-public-sans text-base font-semibold capitalize">{status || "Unknown"}</span>
         </div>
       );

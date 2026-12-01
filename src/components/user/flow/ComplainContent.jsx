@@ -18,13 +18,13 @@ function ComplainCard(props) {
                 </span>
             </td>
             <td className="text-brand-default flex text-base items-center justify-center w-1/6 font-public-sans font-400">
-                Belum ada dinas yang terkait
+                {props.agency?.agencyName}
             </td>
             <td className="w-1/6 flex items-center justify-center">
                 <StatusBadge status={props.status} />
             </td>
             <td className="w-1/6 font-ibm-plex-mono flex items-center justify-center">
-                Awaiting verification
+                {props.category?.sla?.target} (Awaiting verification)
             </td>
             <td className="w-1/6 font-ibm-plex-mono text-brand-default flex items-center justify-center">
                 {props.lastUpdate?.month?.substring(0, 3)}{" "}
@@ -35,7 +35,7 @@ function ComplainCard(props) {
 }
 
 export default function ComplainContent() {
-    const { reports, user } = useSelector((state) => state);
+    const { reports, user, categories, agencies } = useSelector((state) => state);
     const [filtered, setFiltered] = useState([]);
 
     useEffect(() => {
@@ -58,7 +58,8 @@ export default function ComplainContent() {
                 </button>
             </div>
 
-            <table className="bg-brand-main-color rounded-xl border border-brand-border w-full flex items-center justify-center flex-col">
+            <div className="w-full overflow-x-auto">
+            <table className="bg-brand-main-color rounded-xl border border-brand-border w-full flex items-center justify-center flex-col min-w-[600px]">
                 <thead className="flex w-full items-center justify-start flex-col">
                     <tr className="w-full flex items-center justify-between flex-row">
                         <th className="font-ibm-plex-mono font-400 text-brand-default text-base uppercase p-4 w-1/6">
@@ -93,11 +94,13 @@ export default function ComplainContent() {
                         </tr>
                     ) : (
                         filtered.map((data) => {
-                            return <ComplainCard key={data.id} {...data} />;
+                            const category = categories.normalizeCategoriesById[data.topic];
+                            return <ComplainCard category={category} agency={agencies.normalizeAgenciesById[category.agencyId]} key={data.id} {...data} />;
                         })
                     )}
                 </tbody>
             </table>
+            </div>
         </div>
     );
 }

@@ -14,16 +14,16 @@ export default function TrackPage() {
     return (
         <div className="flex flex-col justify-start items-start w-[90%] gap-4">
 
-            <div className="w-full flex-col h-fit flex lg:flex-row items-start justify-center">
+            <div className="w-full flex-col h-fit flex lg:flex-row items-start justify-center gap-6">
 
                 <form
                     onSubmit={handleSubmit}
                     action={"#"}
-                    className="lg:w-1/2 w-full bg-brand-third border border-brand-border p-6 rounded-xl gap-4 items-start justify-center flex-col flex">
+                    className="lg:w-1/2 w-full bg-brand-third border border-brand-border p-4 sm:p-6 rounded-xl gap-4 items-start justify-center flex-col flex">
                     <span className="uppercase text-brand-default text-base">Citizen Portal</span>
-                    <h1 className="font-fraunces font-extrabold text-[3.5rem]">Track your complaint</h1>
-                    <p className="font-public-sans text-lg line-h-8 font-400 text-brand-default">
-                        Enter your official case reference number to view real-time triage progress,<br />
+                    <h1 className="font-fraunces font-extrabold text-3xl sm:text-4xl lg:text-[3.5rem] leading-tight">Track your complaint</h1>
+                    <p className="font-public-sans text-base sm:text-lg leading-7 sm:leading-8 font-400 text-brand-default">
+                        Enter your official case reference number to view real-time triage progress,<br className="hidden sm:inline" />
                         inspector assignment, and official replies.
                     </p>
                     <div className="flex justify-start items-center flex-col gap-4 w-full">
@@ -63,10 +63,10 @@ export default function TrackPage() {
                 </form>
 
                 <div
-                    className="lg:w-1/2 w-full flex items-start flex-col justify-start h-fit p-6">
+                    className="lg:w-1/2 w-full flex items-start flex-col justify-start h-fit p-2 sm:p-6">
                     <div
-                        className="flex items-start justify-start w-full flex-row gap-2 p-6 border-b border-b-brand-border">
-                        <svg className="text-xl text-brand-default" width="1em" height="1em" viewBox="0 0 20 20"
+                        className="flex items-start justify-start w-full flex-row gap-3 sm:gap-4 p-4 sm:p-6 border-b border-b-brand-border">
+                        <svg className="text-xl text-brand-default shrink-0 mt-1" width="1em" height="1em" viewBox="0 0 20 20"
                             fill="none" xmlns="http://www.w3.org/2000/svg">
                             <g clipPath="url(#clip0_2_713)">
                                 <path

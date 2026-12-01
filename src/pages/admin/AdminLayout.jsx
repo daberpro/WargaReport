@@ -9,7 +9,7 @@ export default function AdminLayout() {
                         System Governance
                     </span>
                     <div className="w-full flex flex-col gap-4">
-                        <h1 className="font-fraunces font-bold text-[3.5rem]">
+                        <h1 className="font-fraunces font-bold text-3xl sm:text-4xl lg:text-[3.5rem] leading-tight">
                             Civic Administration & Policies
                         </h1>
                         <p>
@@ -18,7 +18,7 @@ export default function AdminLayout() {
                         </p>
                     </div>
 
-                    <div className="w-full border-b border-b-brand-border pb-4 flex items-center justify-start gap-2">
+                    <div className="w-full border-b border-b-brand-border pb-4 flex items-center justify-start gap-2 overflow-x-auto flex-nowrap">
                         <NavLink
                             to="/admin/escalation"
                             className={({isActive}) => {

@@ -72,13 +72,27 @@ export default function Agencies() {
 
     function handleAgencyData(data) {
         const agencyData = {
-            id: crypto.randomUUID(),
-            ...data,
-            openCases: 1,
+            id: data.id || crypto.randomUUID(),
+            agencyName: data.agencyName,
+            jurisdictionStatement: data.jurisdictionStatement,
+            averageReponse: data.averageReponse,
+            supportHotline: data.supportHotline,
+            dispatchEmail: data.dispatchEmail,
+            officeAddress: data.officeAddress,
+            openCases: data.openCases ?? 1,
         };
+
+        if (isEdit) {
+            reduxDispatch(agenciesActions.updateNewAgency(agencyData));
+            reduxDispatch(agenciesActions.normalizeAgencies(agencyData));
+            setShowModal(false);
+            return;
+        }
+
         reduxDispatch(agenciesActions.addNewAgency(agencyData));
         reduxDispatch(agenciesActions.normalizeAgencies(agencyData));
         reset();
+        setShowModal(false);
     }
 
     return (
@@ -96,7 +110,20 @@ export default function Agencies() {
                         </p>
                     </div>
                     <button
-                        onClick={() => setShowModal(true)}
+                        onClick={() => {
+                            reset({
+                                id: "",
+                                agencyName: "",
+                                jurisdictionStatement: "",
+                                averageReponse: "",
+                                supportHotline: "",
+                                dispatchEmail: "",
+                                officeAddress: "",
+                                openCases: 1,
+                            });
+                            setIsEdit(false);
+                            setShowModal(true);
+                        }}
                         className="flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-2 font-public-sans font-medium text-white cursor-pointer"
                     >
                         <PlusIcon />
@@ -104,8 +131,8 @@ export default function Agencies() {
                     </button>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
-                    <div className="grid grid-cols-[1fr_20%_12%_12%_10%] items-center gap-4 px-5 py-3 border-b border-brand-border bg-black/3 font-ibm-plex-mono uppercase tracking-wider text-gray-500">
+                <div className="overflow-x-auto overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
+                    <div className="min-w-150 grid grid-cols-[1fr_20%_12%_12%_10%] items-center gap-4 px-5 py-3 border-b border-brand-border bg-black/3 font-ibm-plex-mono uppercase tracking-wider text-gray-500">
                         <span>Agency</span>
                         <span>Contact phone</span>
                         <span>Avg response</span>
@@ -116,7 +143,7 @@ export default function Agencies() {
                     {agencies.map((a) => (
                         <div
                             key={a.id}
-                            className="grid grid-cols-[1fr_20%_12%_12%_10%] items-center gap-4 px-5 py-4 border-b border-brand-border last:border-b-0 font-public-sans"
+                            className="min-w-150 grid grid-cols-[1fr_20%_12%_12%_10%] items-center gap-4 px-5 py-4 border-b border-brand-border last:border-b-0 font-public-sans"
                         >
                             <div className="flex flex-col gap-0.5 min-w-0">
                                 <span className="font-semibold text-brand-default">
@@ -136,7 +163,24 @@ export default function Agencies() {
                                 {a.openCases}
                             </span>
                             <span className="flex justify-end">
-                                <button className="flex items-center gap-1.5 font-semibold text-emerald-800 cursor-pointer">
+                                <button
+                                    onClick={() => {
+                                        reset({
+                                            id: a.id,
+                                            agencyName: a.agencyName,
+                                            jurisdictionStatement:
+                                                a.jurisdictionStatement,
+                                            averageReponse: a.averageReponse,
+                                            supportHotline: a.supportHotline,
+                                            dispatchEmail: a.dispatchEmail,
+                                            officeAddress: a.officeAddress,
+                                            openCases: a.openCases,
+                                        });
+                                        setIsEdit(true);
+                                        setShowModal(true);
+                                    }}
+                                    className="flex items-center gap-1.5 font-semibold text-emerald-800 cursor-pointer"
+                                >
                                     <PencilIcon />
                                     Edit
                                 </button>
@@ -155,6 +199,7 @@ export default function Agencies() {
                     onSubmit={handleSubmit(handleAgencyData)}
                     className="flex overflow-y-auto scrollbar-thin flex-col gap-4"
                 >
+                    <input type="hidden" {...register("id")} />
                     <div className="flex flex-col gap-2">
                         <label
                             className="uppercase text-brand-default text-sm"
@@ -264,7 +309,7 @@ export default function Agencies() {
                         <input
                             className="p-4 border border-brand-border rounded-2xl outline-0"
                             {...register("averageReponse")}
-                            type="number"
+                            type="text"
                             id="average-response"
                         />
                         {errors.averageReponse && (
@@ -277,17 +322,17 @@ export default function Agencies() {
                     <div className="flex flex-row justify-end gap-4 py-4 border-t border-t-brand-border flex-wrap">
                         <button
                             className="px-4 py-2 cursor-pointer rounded-4xl border border-brand-border"
-                            type="reset"
+                            onClick={() => setShowModal(false)}
+                            type="button"
                         >
                             Cancel
                         </button>
+
                         <button
                             className="px-4 cursor-pointer py-2 bg-brand-primary text-white rounded-4xl"
-                            {...register("action")}
-                            value="verified"
                             type="submit"
                         >
-                            Create Category
+                            {isEdit ? "Edit Agency" : "Create Agency"}
                         </button>
                     </div>
                 </form>

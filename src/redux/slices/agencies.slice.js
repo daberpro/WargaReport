@@ -30,18 +30,6 @@ const agenciesSlice = createSlice({
         },
     },
     reducers: {
-        normalizeAgencyUpdateById(prevState, { payload }) {
-            return {
-                ...prevState,
-                normalizeAgenciesById: {
-                    ...prevState.normalizeAgenciesById,
-                    [payload.id]: {
-                        ...prevState.normalizeAgenciesById[payload.id],
-                        ...payload,
-                    },
-                },
-            };
-        },
         normalizeAgencies(prevState, { payload }) {
             if (Object.keys(prevState.normalizeAgenciesById).length === 0) {
                 const normalizeById = prevState.agencies.reduce((acc, data) => {

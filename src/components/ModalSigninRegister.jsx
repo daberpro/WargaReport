@@ -7,6 +7,8 @@ import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { usersActions } from "../redux/slices/users.slice.js";
+import { toast } from "react-toastify";
+import { Bounce } from "react-toastify";
 
 function SignInForm(props) {
     const { users } = useSelector((state) => state.users);
@@ -42,12 +44,19 @@ function SignInForm(props) {
 
     return (
         <form
-            onSubmit={handleSubmit((data) => {
-                const readyToUseUserData = signinUser({ ...data, allUsers: users });
+            onSubmit={handleSubmit(async (data) => {
+                const readyToUseUserData = signinUser({
+                    ...data,
+                    allUsers: users,
+                });
                 setFailed(!readyToUseUserData);
                 if (readyToUseUserData) {
                     reduxDispatch(usersActions.loginUser(readyToUseUserData));
                     parentCallback(false);
+
+                    if (props.redirectTo) {
+                        return navigate(props.redirectTo);
+                    }
                     switch (readyToUseUserData.role) {
                         case "admin": {
                             return navigate("/admin");
@@ -274,6 +283,17 @@ function RegisterForm() {
             allUsers: users,
         });
         if (readyToDataData) {
+            toast("Success to register", {
+                position: "top-center",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+                transition: Bounce,
+            });
             reduxDispatch(usersActions.registerUser(readyToDataData));
             setFailed(false);
             reset();
@@ -560,12 +580,12 @@ function RegisterForm() {
     );
 }
 
-export default function ModalSigninRegister({ showModalFn }) {
+export default function ModalSigninRegister({ showModalFn, redirectTo }) {
     const [selectedKind, setKind] = useState("signin");
 
     return (
-        <div className="w-full h-full fixed top-0 left-0 bg-black/75 flex items-center justify-center">
-            <div className="w-175 bg-white max-md:w-[90%] max-md:h-[90%] max-md:overflow-y-scroll max-md:items-start flex flex-col items-center max-md:justify-start justify-center rounded-xl border border-brand-border">
+        <div className="w-full h-full fixed top-0 left-0 z-50 p-4 bg-black/75 flex items-center justify-center">
+            <div className="w-full max-w-175 max-h-[90vh] overflow-y-auto bg-white flex flex-col items-center justify-start rounded-xl border border-brand-border">
                 <div className="flex flex-row justify-between items-start w-full p-6 bg-brand-main rounded-tl-xl rounded-tr-xl">
                     <div className="flex flex-col justify-center items-start w-[70%] gap-2">
                         <span className="font-fraunces font-semibold text-lg">
@@ -635,6 +655,7 @@ export default function ModalSigninRegister({ showModalFn }) {
                     <div className="flex flex-col justify-start items-center w-full overflow-y-auto max-h-120">
                         {selectedKind === "signin" && (
                             <SignInForm
+                                redirectTo={redirectTo}
                                 parentCallback={(value) => showModalFn(value)}
                             />
                         )}

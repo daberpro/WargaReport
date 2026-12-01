@@ -3,7 +3,7 @@ export default function PrivacyAndDataContent() {
         <div className="flex flex-col justify-start items-start w-[90%] gap-4">
             <div className="w-full gap-4 items-start justify-center flex-col flex">
                 <div className="flex py-6 items-start flex-col justify-center w-full gap-4">
-                    <div className="p-8 w-1/2 bg-brand-third border border-brand-border rounded-xl flex items-start gap-4 justify-center flex-col">
+                    <div className="p-8 w-full sm:w-1/2 bg-brand-third border border-brand-border rounded-xl flex items-start gap-4 justify-center flex-col">
                         <span className="font-fraunces font-600 text-lg">
                             Privacy Rights & Data Portability
                         </span>

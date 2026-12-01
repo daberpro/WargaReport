@@ -75,10 +75,10 @@ export default function HomePage() {
     return (
         <>
         <div className="flex flex-col justify-start items-start w-[90%] gap-4">
-            <h1 className="font-fraunces font-extrabold text-[3.5rem]">See something broken? Snap <br /> it. We push the city to fix it.</h1>
-            <p className="font-public-sans text-lg leading-8 font-normal text-brand-default">Potholes, dark streetlights, PAM water leaks, or trash piles. Drop photos,<br /> track fixes like a food delivery order, and keep authorities accountable.</p>
+            <h1 className="font-fraunces font-extrabold text-3xl sm:text-4xl lg:text-[3.5rem] leading-tight">See something broken? Snap <br className="hidden sm:inline" /> it. We push the city to fix it.</h1>
+            <p className="font-public-sans text-base sm:text-lg leading-7 sm:leading-8 font-normal text-brand-default">Potholes, dark streetlights, PAM water leaks, or trash piles. Drop photos,<br className="hidden sm:inline" /> track fixes like a food delivery order, and keep authorities accountable.</p>
 
-            <div className="flex justify-start items-center gap-4">
+            <div className="flex flex-wrap justify-start items-center gap-4">
                 <Link to={"/reporting"} className="flex justify-center items-center gap-4 p-4 text-base rounded-4xl outline-none border-0 bg-brand-primary text-white font-semibold">
                     <svg width="1em" height="1em" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clipPath="url(#clip0_2_8)">
@@ -99,16 +99,16 @@ export default function HomePage() {
                 </button>
             </div>
 
-            <div className="flex justify-start items-start flex-col lg:flex-row w-full mt-8">
-                <p className="font-ibm-plex-mono text-brand-default font-normal flex justify-center items-center px-4 gap-4">
+            <div className="flex justify-start items-start lg:items-center flex-col lg:flex-row gap-2 lg:gap-0 w-full mt-8">
+                <p className="font-ibm-plex-mono text-brand-default font-normal flex justify-center items-center px-0 lg:px-4 gap-2 sm:gap-4">
                     <span className="font-semibold">48</span> reports today
                 </p>
-                <span className="text-[0.5rem] text-brand-default px-4 lg:px-0">&#9679;</span>
-                <p className="font-ibm-plex-mono text-brand-default font-normal flex justify-center items-center px-4 gap-4">
+                <span className="hidden lg:inline text-[0.5rem] text-brand-default px-4 lg:px-0">&#9679;</span>
+                <p className="font-ibm-plex-mono text-brand-default font-normal flex justify-center items-center px-0 lg:px-4 gap-2 sm:gap-4">
                     <span className="font-semibold text-brand-primary">194</span> fixed this week
                 </p>
-                <span className="text-[0.5rem] text-brand-default px-4 lg:px-0">&#9679;</span>
-                <p className="font-ibm-plex-mono text-brand-default font-normal flex justify-center items-center px-4 gap-4">
+                <span className="hidden lg:inline text-[0.5rem] text-brand-default px-4 lg:px-0">&#9679;</span>
+                <p className="font-ibm-plex-mono text-brand-default font-normal flex justify-center items-center px-0 lg:px-4 gap-2 sm:gap-4">
                     <span className="font-semibold text-brand-primary">2.3 days</span> avg response
                 </p>
             </div>

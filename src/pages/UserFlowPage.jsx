@@ -9,12 +9,12 @@ export default function UserFlowPage() {
                         Citizen Management
                     </span>
                     <div className="w-full flex items-center justify-between">
-                        <h1 className="font-fraunces font-bold text-[3.5rem]">
+                        <h1 className="font-fraunces font-bold text-3xl sm:text-4xl lg:text-[3.5rem] leading-tight">
                             Account & Case History
                         </h1>
                     </div>
 
-                    <div className="w-full border-b border-b-brand-border pb-4 flex items-center justify-start gap-2">
+                    <div className="w-full border-b border-b-brand-border pb-4 flex items-center justify-start gap-2 overflow-x-auto flex-nowrap">
                         <NavLink
                             to="/user/complaints"
                             className={({isActive}) => {

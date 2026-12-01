@@ -18,8 +18,8 @@ export default function SLABenchmark() {
                     </span>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
-                    <div className="grid grid-cols-[18%_1fr_12%_18%_12%] items-center gap-4 px-6 py-3 border-b border-brand-border bg-black/[0.03] font-ibm-plex-mono uppercase tracking-wider text-gray-500">
+                <div className="overflow-x-auto overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
+                    <div className="min-w-[600px] grid grid-cols-[18%_1fr_12%_18%_12%] items-center gap-4 px-6 py-3 border-b border-brand-border bg-black/[0.03] font-ibm-plex-mono uppercase tracking-wider text-gray-500">
                         <span>Service domain</span>
                         <span>Responsible bureau</span>
                         <span>Target SLA</span>
@@ -32,7 +32,7 @@ export default function SLABenchmark() {
                         return (
                             <div
                                 key={category.id}
-                                className="grid grid-cols-[18%_1fr_12%_18%_12%] items-center gap-4 px-6 py-4 border-b border-brand-border last:border-b-0 font-public-sans text-brand-default"
+                                className="min-w-[600px] grid grid-cols-[18%_1fr_12%_18%_12%] items-center gap-4 px-6 py-4 border-b border-brand-border last:border-b-0 font-public-sans text-brand-default"
                             >
                                 <span className="font-semibold">
                                     {category.name}

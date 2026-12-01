@@ -1,16 +1,19 @@
 import { useState } from "react";
-import { Link, NavLink, useSearchParams } from "react-router";
+import { Link, NavLink, useNavigate, useSearchParams } from "react-router";
 import ModalSigninRegister from "./ModalSigninRegister";
 import UserDropdownMenu from "./UserDropdown";
 import BellIcon from "./icon/BellIcon";
 import { useSelector } from "react-redux";
 import { useEffect } from "react";
+import { ToastContainer } from "react-toastify";
 
 export default function Navbar() {
     const user = useSelector((state) => state.user);
     const [collapse, setCollapse] = useState(true);
-    const [modalSigninRegister, setSigninRegisterShow] = useState(false);
     const [searchParams, setSearchParams] = useSearchParams();
+    const [modalSigninRegister, setSigninRegisterShow] = useState(false);
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         const redirectAfter = searchParams.get("redirectTo");
@@ -25,8 +28,8 @@ export default function Navbar() {
                 className={
                     "flex justify-center lg:items-center items-start w-full border-b border-brand-border transition-[height] " +
                     (collapse
-                        ? "overflow-y-hidden h-20"
-                        : "overflow-y-visible h-fit")
+                        ? "overflow-y-hidden h-20 lg:overflow-y-visible"
+                        : "overflow-y-visible h-fit lg:h-20")
                 }
             >
                 <div className="w-[90%] flex lg:flex-row flex-col justify-between lg:items-center items-start h-fit lg:h-full">
@@ -195,7 +198,7 @@ export default function Navbar() {
                     </div>
                     <div
                         id="nav-btn-container"
-                        className="w-fit h-full max-lg:py-4 gap-4 flex justify-end items-center"
+                        className="w-full lg:w-fit h-full max-lg:py-4 gap-3 sm:gap-4 flex flex-wrap justify-between lg:justify-end items-center"
                     >
                         {user?.currentLoginUser && (
                             <Link to={"/notification"}>
@@ -259,8 +262,11 @@ export default function Navbar() {
                             </button>
                         )}
 
-                        <Link
-                            to={"/reporting"}
+                        <button
+                            onClick={() => {
+                                setSearchParams({});
+                                navigate("/reporting");
+                            }}
                             className="py-2 cursor-pointer outline-none border-0 px-6 gap-2 flex justify-center items-center bg-brand-primary rounded-3xl"
                         >
                             <svg
@@ -297,13 +303,14 @@ export default function Navbar() {
                             <span className="font-public-sans text-white text-base">
                                 Report
                             </span>
-                        </Link>
+                        </button>
                     </div>
                 </div>
             </nav>
             {modalSigninRegister && (
-                <ModalSigninRegister showModalFn={setSigninRegisterShow} />
+                <ModalSigninRegister redirectTo={searchParams.get("redirectTo")} showModalFn={setSigninRegisterShow} />
             )}
+            <ToastContainer/>
         </>
     );
 }

@@ -118,6 +118,15 @@ const usersSlice = createSlice({
         currentLoginUser: null, // userType
     },
     reducers: {
+        updateCurrentUser(prevState, {payload}) {
+            return {
+                ...prevState,
+                currentLoginUser: {
+                    ...prevState.currentLoginUser,
+                    ...payload
+                }
+            }
+        },
         loginUser(prevState, { payload }) {
             return {
                 ...prevState,

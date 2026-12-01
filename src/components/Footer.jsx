@@ -13,8 +13,8 @@ export default function Footer() {
                     </p>
                 </div>
 
-                <div className="flex justify-around items-start w-1/2 max-lg:w-full">
-                    <div className="w-1/3 max-lg:w-full flex flex-col justify-start items-center max-lg:items-start gap-2">
+                <div className="flex flex-col sm:flex-row justify-around items-start w-full lg:w-1/2 gap-6 sm:gap-4">
+                    <div className="w-full sm:w-1/3 flex flex-col justify-start items-start lg:items-center gap-2">
                         <span className="font-ibm-plex-mono font-medium w-full uppercase">Citizens</span>
                         <ul className="flex flex-col justify-center items-start gap-2 w-full">
                             <li className="font-public-sans font-medium text-brand-default list-none text-base">File a report</li>
@@ -23,7 +23,7 @@ export default function Footer() {
                             <li className="font-public-sans font-medium text-brand-default list-none text-base">My filing history</li>
                         </ul>
                     </div>
-                    <div className="w-1/3 max-lg:w-full flex flex-col justify-start items-center max-lg:items-start gap-2">
+                    <div className="w-full sm:w-1/3 flex flex-col justify-start items-start lg:items-center gap-2">
                         <span className="font-ibm-plex-mono font-medium w-full uppercase">Agencies</span>
                         <ul className="flex flex-col justify-center items-start gap-2 w-full">
                             <li className="font-public-sans font-medium text-brand-default list-none text-base">Participating bureaus</li>
@@ -31,7 +31,7 @@ export default function Footer() {
                             <li className="font-public-sans font-medium text-brand-default list-none text-base">SLA benchmarks</li>
                         </ul>
                     </div>
-                    <div className="w-1/3 max-lg:w-full flex flex-col justify-start items-center max-lg:items-start gap-2">
+                    <div className="w-full sm:w-1/3 flex flex-col justify-start items-start lg:items-center gap-2">
                         <span className="font-ibm-plex-mono font-medium w-full uppercase">Civic Trust</span>
                         <ul className="flex flex-col justify-center items-start gap-2 w-full">
                             <li className="font-public-sans font-medium text-brand-default list-none text-base">Help & FAQs</li>

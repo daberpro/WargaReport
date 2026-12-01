@@ -62,7 +62,7 @@ function wrapAuthMiddlewareToPassSearchParams(args) {
     return async function authMiddleware(arg, next) {
         await rehydrateStore();
         if (!verifyUserCredential(store.getState().users.users)) {
-            throw redirect(`/${args}`);
+            throw redirect(`/${args}&uuid=${crypto.randomUUID()}`);
         }
         return await next();
     };

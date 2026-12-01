@@ -126,7 +126,7 @@ export default function ReportingPage(props) {
                         <span className="uppercase text-brand-default text-base">
                             Community Intake
                         </span>
-                        <h1 className="font-fraunces font-extrabold text-[3.5rem]">
+                        <h1 className="font-fraunces font-extrabold text-3xl sm:text-4xl lg:text-[3.5rem] leading-tight">
                             Report an Issue
                         </h1>
                         <p className="font-public-sans line-h-8 font-400 text-brand-default text-lg">

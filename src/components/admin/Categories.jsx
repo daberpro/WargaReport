@@ -87,6 +87,12 @@ export default function Categories() {
             citizenHint: data.citizenHint,
             icon: data.icon
         };
+
+        if (isEdit) {
+            reduxDispatch(categoriesActions.updateCategory({...newCategoryData,id: data.id}));
+            reduxDispatch(categoriesActions.normalizeCategories({...newCategoryData,id: data.id}));
+            return;
+        }
         reduxDispatch(categoriesActions.addCategory(newCategoryData));
         reduxDispatch(categoriesActions.normalizeCategories(newCategoryData));
         reset();
@@ -107,7 +113,19 @@ export default function Categories() {
                         </p>
                     </div>
                     <button
-                        onClick={() => setShowModal(true)}
+                        onClick={() => {
+                            reset({
+                                id: "",
+                                category: "",
+                                agency: agencies.agencies[0].id,
+                                sla: "",
+                                icon: "General",
+                                citizenFacingLabel: "",
+                                citizenHint: "",
+                            });
+                            setIsEdit(false);
+                            setShowModal(true);
+                        }}
                         className="flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-2 font-public-sans font-medium text-white cursor-pointer"
                     >
                         <PlusIcon />
@@ -141,7 +159,19 @@ export default function Categories() {
                                         {c.reports === 1 ? "report" : "reports"}
                                     </span>
                                     <button
-                                        onClick={() => setShowModal(true)}
+                                        onClick={() => {
+                                            reset({
+                                                id: c.id,
+                                                category: c.name,
+                                                agency: agency.id,
+                                                sla: c.sla.target,
+                                                icon: "General",
+                                                citizenFacingLabel: c.citizenFacingLabel,
+                                                citizenHint: c.citizenHint,
+                                            });
+                                            setIsEdit(true);
+                                            setShowModal(true);
+                                        }}
                                         className="flex items-center gap-1.5 font-semibold text-emerald-800 cursor-pointer"
                                     >
                                         <PencilIcon />
@@ -164,6 +194,7 @@ export default function Categories() {
                     onSubmit={handleSubmit(handleAddOrEdit)}
                     className="flex overflow-y-auto scrollbar-thin flex-col gap-4"
                 >
+                    <input type="text" className="hidden" {...register("id")}/>
                     <div className="flex flex-col gap-2">
                         <label
                             className="uppercase text-brand-default text-sm"
@@ -294,7 +325,12 @@ export default function Categories() {
                     <div className="flex flex-row justify-end gap-4 py-4 border-t border-t-brand-border flex-wrap">
                         <button
                             className="px-4 py-2 cursor-pointer rounded-4xl border border-brand-border"
-                            type="reset"
+                            onClick={() => {
+                                if (isEdit) {
+                                    setShowModal(false);
+                                }
+                            }}
+                            type={isEdit ? "button" : "reset"}
                         >
                             Cancel
                         </button>
@@ -304,7 +340,7 @@ export default function Categories() {
                             value="verified"
                             type="submit"
                         >
-                            Create Category
+                            {isEdit ? "Edit Category" : "Create Category"}
                         </button>
                     </div>
                 </form>

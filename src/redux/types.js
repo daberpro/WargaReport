@@ -6,6 +6,7 @@ export const userType = {
     nik: "",
     password: "",
     role: "", // admin or user or officer
+    avatar: ""
 };
 
 export const reportType = {

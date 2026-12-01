@@ -8,8 +8,8 @@ export default function UserNotificationPage() {
                     <span className="uppercase text-brand-default text-base">
                         Alerts & Activity
                     </span>
-                    <div className="w-full flex items-center justify-between">
-                        <h1 className="font-fraunces font-bold text-[3.5rem]">
+                    <div className="w-full flex flex-wrap items-center justify-between gap-2">
+                        <h1 className="font-fraunces font-bold text-3xl sm:text-4xl lg:text-[3.5rem] leading-tight">
                             Notifications
                         </h1>
                         <button className="bg-transparent text-lg border-0 outline-none font-public-sans font-600 text-brand-primary flex items-center justify-center gap-2">
@@ -44,7 +44,7 @@ export default function UserNotificationPage() {
                         </button>
                     </div>
 
-                    <div className="w-full flex items-center justify-start gap-2">
+                    <div className="w-full flex flex-wrap items-center justify-start gap-2">
                         <span className="uppercase font-ibm-plex-mono font-400 text-brand-default text-base">
                             Filter :
                         </span>
@@ -62,8 +62,8 @@ export default function UserNotificationPage() {
                         </button>
                     </div>
 
-                    <div className="flex items-start flex-row justify-center w-full gap-4">
-                        <div className="w-1/3 flex items-center justify-start flex-col h-85 rounded-xl">
+                    <div className="flex items-start flex-col lg:flex-row justify-center w-full gap-4">
+                        <div className="w-full lg:w-1/3 flex items-center justify-start flex-col h-85 rounded-xl">
                             <div className="h-fit bg-brand-secondary border-l-4 border-l-brand-primary border border-brand-border rounded-tl-xl rounded-tr-xl flex gap-4 items-center justify-between flex-col w-full p-4">
                                 <div className="w-full flex items-center justify-between flex-row">
                                     <span className="font-ibm-plex-mono font-400 text-base text-brand-primary">
@@ -136,7 +136,7 @@ export default function UserNotificationPage() {
                             </div>
                         </div>
 
-                        <div className="w-[70%] flex items-start flex-col justify-start h-fit gap-4">
+                        <div className="w-full lg:w-[70%] flex items-start flex-col justify-start h-fit gap-4">
                             <div className="w-full flex items-start justify-center flex-col bg-brand-third p-6 rounded-xl border border-brand-border gap-4">
                                 <div className="flex items-end justify-between flex-row w-full">
                                     <span className="font-ibm-plex-mono font-400 text-base text-brand-default">

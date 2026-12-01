@@ -37,8 +37,8 @@ export default function ReportCards({ title, location, evidence, dateCreation, u
     return (
         <div className="min-h-40 max-[1499px]:h-fit flex justify-start items-start flex-col lg:flex-row bg-brand-third border border-brand-border rounded-xl p-6 gap-4">
             {evidence?.files?.length > 0 && (
-                <div className="flex h-full justify-start items-center flex-col">
-                    <img className="rounded-xl w-32 h-32 object-cover" src={"placeholder.svg"} alt="Report Image" />
+                <div className="flex h-full justify-start items-center flex-col w-full sm:w-auto">
+                    <img className="rounded-xl w-full sm:w-32 h-48 sm:h-32 object-cover" src={"placeholder.svg"} alt="Report Image" />
                 </div>
             )}
             <div className={"flex justify-start h-[stretch] w-full gap-2 " + (variant === "variant-1"? "flex-col items-start" : "flex-col lg:flex-row items-start lg:items-center")}>
@@ -73,7 +73,7 @@ export default function ReportCards({ title, location, evidence, dateCreation, u
                     </div>
                 </div>
 
-                <div className={"h-full flex items-center mt-2 flex-row gap-4 " + (variant === "variant-1"? "w-full justify-between" : "w-fit justify-end")}>
+                <div className={"h-full flex items-center mt-2 flex-row flex-wrap gap-3 sm:gap-4 " + (variant === "variant-1"? "w-full justify-between" : "w-full lg:w-fit justify-between lg:justify-end")}>
                     <button className="bg-brand-secondary cursor-pointer font-public-sans font-normal border border-brand-border outline-none text-brand-default p-2 rounded-4xl text-base flex gap-2 justify-center items-center">
                         <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M3.5 5V11" strokeLinecap="round" strokeLinejoin="round" stroke="#0F6B4F" />

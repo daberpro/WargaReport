@@ -4,8 +4,13 @@ import * as YUP from "yup";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { usersActions } from "../../../redux/slices/users.slice";
+import { useRef } from "react";
+import { useState } from "react";
 
 export default function ProfileContent() {
+    const [error, setError] = useState(null);
+    const [currentProfile, setCurrentProfile] = useState("");
+    const profileImageRef = useRef();
     const reduxDispatch = useDispatch();
     const schemaValidate = YUP.object({
         fullname: YUP.string().min(4).required(),
@@ -31,7 +36,13 @@ export default function ProfileContent() {
     });
 
     function updateUserData(data) {
-        reduxDispatch(usersActions.updateUser(data));
+        const newData = {
+            ...(user.currentLoginUser ?? {}),
+            ...data,
+            avatar: currentProfile,
+        };
+        reduxDispatch(usersActions.updateUser(newData));
+        reduxDispatch(usersActions.updateCurrentUser(newData));
     }
 
     return (
@@ -53,11 +64,12 @@ export default function ProfileContent() {
 
                         <div className="flex w-full border-b border-b-brand-border py-6 gap-4 items-center justify-center flex-row">
                             <div className="w-fit">
-                                <div className="w-24 h-24 bg-brand-secondary rounded-full border border-brand-border p-4 flex items-center justify-center">
-                                    <span
-                                        render="initialName"
-                                        className="text-[2rem] text-brand-primary"
-                                    ></span>
+                                <div className="w-24 h-24 bg-brand-secondary rounded-full border border-brand-border flex items-center justify-center">
+                                    <img
+                                        ref={profileImageRef}
+                                        src={user?.currentLoginUser?.avatar}
+                                        className="w-full h-full rounded-full"
+                                    ></img>
                                 </div>
                             </div>
                             <div className="grow grid justify-start items-start className gap-2">
@@ -67,9 +79,37 @@ export default function ProfileContent() {
                                 <span className="text-base text-brand-default">
                                     JPG, PNG, or WebP. Square images work best.
                                 </span>
-                                <button className="px-4 py-2 border border-brand-border w-fit font-public-sans font-600 cursor-pointer rounded-3xl bg-brand-third outline-none">
-                                    Upload photo
-                                </button>
+                                {error && (
+                                    <div className="w-full p-4 rounded-2xl bg-red-100 text-red-600">
+                                        {error}
+                                    </div>
+                                )}
+                                <input
+                                    accept="image/*"
+                                    onChange={(e) => {
+                                        const file = e.target.files[0];
+                                        if (file.size > 1024 * 1024) {
+                                            setError(
+                                                "Profile picture cannot greater than 1mb",
+                                            );
+                                            return;
+                                        }
+                                        setError(null);
+                                        if (file) {
+                                            const reader = new FileReader();
+                                            reader.onload = (e) => {
+                                                profileImageRef.current.src =
+                                                    e.target.result;
+                                                setCurrentProfile(
+                                                    e.target.result,
+                                                );
+                                            };
+                                            reader.readAsDataURL(file);
+                                        }
+                                    }}
+                                    type="file"
+                                    className="px-4 py-2 border border-brand-border w-fit font-public-sans font-600 cursor-pointer rounded-3xl bg-brand-third outline-none"
+                                />
                             </div>
                         </div>
 
@@ -170,7 +210,7 @@ export default function ProfileContent() {
 
                         <button
                             type="submit"
-                            className="bg-brand-primary text-white px-4 py-2 font-public-sans font-600 text-base border-0 outline-none rounded-4xl w-fit flex items-center justify-center flex-row gap-2"
+                            className="bg-brand-primary text-white px-4 py-2 font-public-sans font-600 text-base border-0 outline-none rounded-4xl w-fit flex cursor-pointer items-center justify-center flex-row gap-2"
                         >
                             <span>Save profile changes</span>
                         </button>

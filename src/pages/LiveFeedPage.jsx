@@ -11,13 +11,13 @@ export default function LiveFeedPage() {
                         <span className="uppercase text-brand-default text-base">
                             Public Incident Registry
                         </span>
-                        <h1 className="font-fraunces font-extrabold text-[3.5rem]">
+                        <h1 className="font-fraunces font-extrabold text-3xl sm:text-4xl lg:text-[3.5rem] leading-tight">
                             Community Reports & Fixes{" "}
                         </h1>
-                        <p className="font-public-sans text-lg line-h-8 font-400 text-brand-default">
+                        <p className="font-public-sans text-base sm:text-lg leading-7 sm:leading-8 font-400 text-brand-default">
                             Open incident feed in Jakarta and surrounding urban
                             regions. Public visitors
-                            <br />
+                            <br className="hidden sm:inline" />
                             may browse; sign in to interact.
                         </p>
                         <div className="flex justify-start items-center flex-row gap-4 w-full">
@@ -45,13 +45,13 @@ export default function LiveFeedPage() {
                                 </svg>
                                 <input
                                     placeholder="Search by street name, complaint ID, or keyword..."
-                                    className="grow text-base h-full p-4 outline-none border-0 bg-transparent"
+                                    className="grow min-w-0 text-base h-full p-4 outline-none border-0 bg-transparent"
                                     type="text"
                                 />
                             </div>
                         </div>
                     </div>
-                    <div className="w-fit flex items-center  justify-center flex-row bg-brand-third gap-4 p-1 rounded-4xl border border-brand-border">
+                    <div className="w-fit self-start lg:self-auto flex items-center justify-center flex-row bg-brand-third gap-4 p-1 rounded-4xl border border-brand-border">
                         <button className="border-0 cursor-pointer text-base bg-brand-primary flex gap-2 items-center justify-center py-2 px-4 rounded-4xl text-white">
                             <svg
                                 width="1em"
@@ -500,32 +500,32 @@ export default function LiveFeedPage() {
 
             <div className="flex justify-center items-center flex-col pt-8 w-[90%]">
                 <div className="flex max-lg:flex-col gap-4 justify-between items-center flex-row w-full">
-                    <div className="w-fit max-[1499px]:p-4 flex justify-start items-center flex-wrap flex-row gap-2 bg-brand-third rounded-4xl border border-brand-border px-4">
-                        <span className="font-ibm-plex-mono text-base text-brand-default p-2">
+                    <div className="w-full lg:w-fit p-3 sm:p-4 flex justify-start items-center flex-wrap flex-row gap-2 bg-brand-third rounded-2xl lg:rounded-4xl border border-brand-border">
+                        <span className="font-ibm-plex-mono text-sm sm:text-base text-brand-default p-2">
                             Status:
                         </span>
-                        <button className="rounded-2xl text-base font-public-sans font-400 border-0 py-2 px-6 bg-brand-primary text-white">
+                        <button className="rounded-2xl text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 bg-brand-primary text-white">
                             All
                         </button>
-                        <button className="bg-transparent text-brand-default text-base font-public-sans font-400 border-0 py-2 px-6">
+                        <button className="bg-transparent text-brand-default text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6">
                             Submitted
                         </button>
-                        <button className="bg-transparent text-brand-default text-base font-public-sans font-400 border-0 py-2 px-6">
+                        <button className="bg-transparent text-brand-default text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6">
                             Received
                         </button>
-                        <button className="bg-transparent text-brand-default text-base font-public-sans font-400 border-0 py-2 px-6">
+                        <button className="bg-transparent text-brand-default text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6">
                             In Riview
                         </button>
-                        <button className="bg-transparent text-brand-default text-base font-public-sans font-400 border-0 py-2 px-6">
+                        <button className="bg-transparent text-brand-default text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6">
                             Assigned
                         </button>
-                        <button className="bg-transparent text-brand-default text-base font-public-sans font-400 border-0 py-2 px-6">
+                        <button className="bg-transparent text-brand-default text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6">
                             Awaiting your info
                         </button>
-                        <button className="bg-transparent text-brand-default text-base font-public-sans font-400 border-0 py-2 px-6">
+                        <button className="bg-transparent text-brand-default text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6">
                             Resolved
                         </button>
-                        <button className="bg-transparent text-brand-default text-base font-public-sans font-400 border-0 py-2 px-6">
+                        <button className="bg-transparent text-brand-default text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6">
                             Closed
                         </button>
                     </div>

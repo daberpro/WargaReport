@@ -40,8 +40,6 @@ function EscalationRowContent(props) {
 }
 
 export default function EscalationDesk() {
-    const [selecetedData, setSelectedData] = useState({});
-
     const schema = YUP.object({
         category: YUP.string().required(),
         agency: YUP.string().required(),
@@ -54,6 +52,7 @@ export default function EscalationDesk() {
         register,
         formState: { errors },
         handleSubmit,
+        reset,
     } = useForm({
         resolver: yupResolver(schema),
     });
@@ -69,7 +68,7 @@ export default function EscalationDesk() {
     return (
         <>
             <ScrollRestoration />
-            <section className="w-full gap-4 h-fit grid grid-cols-2">
+            <section className="w-full gap-4 h-fit grid grid-cols-1 sm:grid-cols-2">
                 <div className="col-span-1 flex flex-col justify-center items-start gap-4">
                     <span className="font-ibm-plex-mono uppercase font-normal text-xl text-brand-default">
                         Verification & agency routing
@@ -114,10 +113,10 @@ export default function EscalationDesk() {
                 <div className="col-span-2 pt-4 row-start-2 row-end-3 flex flex-col gap-4">
                     <input
                         placeholder="Search by ID, title, category, or street…"
-                        className="w-200 px-4 py-3 rounded-2xl border-brand-border bg-brand-third border outline-0"
+                        className="w-full max-w-200 px-4 py-3 rounded-2xl border-brand-border bg-brand-third border outline-0"
                         type="text"
                     />
-                    <div className="overflow-hidden rounded-2xl border border-brand-border">
+                    <div className="overflow-x-auto overflow-hidden rounded-2xl border border-brand-border">
                         <table className="w-full table-fixed border-collapse">
                             <thead>
                                 <tr className="border-b border-brand-border text-left text-xs uppercase text-gray-500">
@@ -142,14 +141,24 @@ export default function EscalationDesk() {
                                         data.categories.normalizeCategoriesById[
                                             report.topic
                                         ];
-                                    const agency = data.agencies.normalizeAgenciesById[category.agencyId];
+                                    const agency =
+                                        data.agencies.normalizeAgenciesById[
+                                            category.agencyId
+                                        ];
                                     return (
                                         <EscalationRowContent
                                             key={"escalation-row-" + i}
                                             setShowModal={(arg) => {
-                                                setSelectedData({
-                                                    category,
-                                                    agency,
+                                                reset({
+                                                    category:
+                                                        category?.id ?? "",
+                                                    agency: agency?.id ?? "",
+                                                    priority: "Standard",
+                                                    sla:
+                                                        category?.sla?.target ??
+                                                        0,
+                                                    note: "",
+                                                    action: "",
                                                 });
                                                 setSelectedReport(report);
                                                 setShowModal(arg);
@@ -227,13 +236,16 @@ export default function EscalationDesk() {
                             Category
                         </label>
                         <select
-                            defaultValue={selecetedData.category?.id}
                             {...register("category")}
                             className="p-4 border border-brand-border rounded-2xl outline-0"
                             id="category"
                         >
                             {data.categories.categories.map((d) => {
-                                return <option value={d.id} key={d.id}>{d.name}</option>;
+                                return (
+                                    <option value={d.id} key={d.id}>
+                                        {d.name}
+                                    </option>
+                                );
                             })}
                         </select>
                         {errors.category && (
@@ -251,14 +263,15 @@ export default function EscalationDesk() {
                             Route to agency
                         </label>
                         <select
-                            defaultValue={selecetedData.agency?.id}
                             {...register("agency")}
                             className="p-4 border border-brand-border rounded-2xl outline-0"
                             id="agency"
                         >
                             {data.agencies.agencies.map((d) => {
                                 return (
-                                    <option value={d.id} key={d.id}>{d.agencyName}</option>
+                                    <option value={d.id} key={d.id}>
+                                        {d.agencyName}
+                                    </option>
                                 );
                             })}
                         </select>
@@ -298,7 +311,6 @@ export default function EscalationDesk() {
                                 SLA window (hours)
                             </label>
                             <input
-                                defaultValue={selecetedData.category?.sla?.target}
                                 {...register("sla")}
                                 className="p-4 border border-brand-border rounded-2xl outline-0"
                                 type="number"

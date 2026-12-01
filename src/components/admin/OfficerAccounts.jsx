@@ -137,8 +137,8 @@ export default function OfficerAccounts() {
                     </button>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
-                    <div className="grid grid-cols-[22%_1fr_10%_10%_10%_10%] items-center gap-4 px-5 py-3 border-b border-brand-border bg-black/3 font-ibm-plex-mono uppercase tracking-wider text-gray-500">
+                <div className="overflow-x-auto overflow-hidden rounded-2xl border border-brand-border bg-brand-third">
+                    <div className="min-w-[700px] grid grid-cols-[22%_1fr_10%_10%_10%_10%] items-center gap-4 px-5 py-3 border-b border-brand-border bg-black/3 font-ibm-plex-mono uppercase tracking-wider text-gray-500">
                         <span>Officer</span>
                         <span>Agency</span>
                         <span>Badge ID</span>
@@ -153,7 +153,7 @@ export default function OfficerAccounts() {
                         return (
                             <div
                                 key={o.badgeId}
-                                className="grid grid-cols-[22%_1fr_10%_10%_10%_10%] items-center gap-4 px-5 py-4 border-b border-brand-border last:border-b-0 font-public-sans"
+                                className="min-w-[700px] grid grid-cols-[22%_1fr_10%_10%_10%_10%] items-center gap-4 px-5 py-4 border-b border-brand-border last:border-b-0 font-public-sans"
                             >
                                 <div className="flex flex-col gap-0.5 min-w-0">
                                     <span className=" font-semibold text-brand-default">

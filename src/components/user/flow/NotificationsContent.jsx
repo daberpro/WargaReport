@@ -4,7 +4,7 @@ export default function NotificationsContent() {
             <div className="w-full gap-4 items-start justify-center flex-col flex">
                 <div className="flex py-6 items-start flex-col justify-center w-full gap-4">
                     <form
-                        className="w-1/2 bg-brand-third p-8 rounded-xl border border-brand-border flex items-start justify-center flex-col gap-4"
+                        className="w-full sm:w-1/2 bg-brand-third p-8 rounded-xl border border-brand-border flex items-start justify-center flex-col gap-4"
                         action=""
                     >
                         <span className="font-fraunces font-600 text-lg">
