@@ -4,15 +4,22 @@ import { useState } from "react";
 import { useEffect } from "react";
 
 export default function LiveFeedPage() {
-    const { categories, agencies, reports } = useSelector((state)=> state);
-    const [filter, setFilter] = useState({category: "", status: ""});
+    const { categories, agencies, reports } = useSelector((state) => state);
+    const [filter, setFilter] = useState({ category: "", status: "" });
     const [resultFilter, setResultFilter] = useState(reports.reports);
 
     useEffect(() => {
-        setResultFilter(reports.reports.filter((d) => {
-            return (d.topic == filter.category || filter.category?.length == 0) && (d.status?.toLowerCase() == filter.status || filter.status?.length == 0);
-        }));
-    },[filter]);
+        setResultFilter(
+            reports.reports.filter((d) => {
+                return (
+                    (d.topic == filter.category ||
+                        filter.category?.length == 0) &&
+                    (d.status?.toLowerCase() == filter.status ||
+                        filter.status?.length == 0)
+                );
+            }),
+        );
+    }, [filter]);
 
     return (
         <>
@@ -174,19 +181,43 @@ export default function LiveFeedPage() {
                 </div>
 
                 <div className="flex-wrap flex justify-start items-center flex-row mt-8 max-lg:w-full gap-2">
-                    <div onClick={() => setFilter(prevState => ({ ...prevState, category: "" }))}
-                        className={"px-4 py-2 text-base text-brand-default cursor-pointer rounded-3xl " + (filter.category == "" ? "bg-brand-primary text-white" : "bg-brand-third border border-brand-border")}>
+                    <div
+                        onClick={() =>
+                            setFilter((prevState) => ({
+                                ...prevState,
+                                category: "",
+                            }))
+                        }
+                        className={
+                            "px-4 py-2 text-base text-brand-default cursor-pointer rounded-3xl " +
+                            (filter.category == ""
+                                ? "bg-brand-primary text-white"
+                                : "bg-brand-third border border-brand-border")
+                        }
+                    >
                         All issues ({reports.reports?.length || 0})
                     </div>
-                    {
-                        categories.categories.map((d) => {
-                            return <div key={d.id} onClick={() => setFilter(prevState => ({ ...prevState, category: d.id }))}
-                                className={"px-4 py-2 text-base text-brand-default cursor-pointer rounded-3xl " + (filter.category == d.id ? "bg-brand-primary text-white" : "bg-brand-third border border-brand-border")}>
+                    {categories.categories.map((d) => {
+                        return (
+                            <div
+                                key={d.id}
+                                onClick={() =>
+                                    setFilter((prevState) => ({
+                                        ...prevState,
+                                        category: d.id,
+                                    }))
+                                }
+                                className={
+                                    "px-4 py-2 text-base text-brand-default cursor-pointer rounded-3xl " +
+                                    (filter.category == d.id
+                                        ? "bg-brand-primary text-white"
+                                        : "bg-brand-third border border-brand-border")
+                                }
+                            >
                                 {d.name}
                             </div>
-                        })
-                    }
-
+                        );
+                    })}
                 </div>
             </div>
 
@@ -196,28 +227,132 @@ export default function LiveFeedPage() {
                         <span className="font-ibm-plex-mono text-sm sm:text-base text-brand-default p-2">
                             Status:
                         </span>
-                        <button onClick={()=> setFilter(prevState=>({...prevState,status: ""}))} className={"rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " + (filter.status == "" ? "bg-brand-primary text-white" : "bg-transparent text-brand-default")}>
+                        <button
+                            onClick={() =>
+                                setFilter((prevState) => ({
+                                    ...prevState,
+                                    status: "",
+                                }))
+                            }
+                            className={
+                                "rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " +
+                                (filter.status == ""
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-transparent text-brand-default")
+                            }
+                        >
                             All
                         </button>
-                        <button onClick={()=> setFilter(prevState=>({...prevState,status: "submitted"}))} className={"rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " + (filter.status == "submitted" ? "bg-brand-primary text-white" : "bg-transparent text-brand-default")}>
+                        <button
+                            onClick={() =>
+                                setFilter((prevState) => ({
+                                    ...prevState,
+                                    status: "submitted",
+                                }))
+                            }
+                            className={
+                                "rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " +
+                                (filter.status == "submitted"
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-transparent text-brand-default")
+                            }
+                        >
                             Submitted
                         </button>
-                        <button onClick={()=> setFilter(prevState=>({...prevState,status: "received"}))} className={"rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " + (filter.status == "received" ? "bg-brand-primary text-white" : "bg-transparent text-brand-default")}>
+                        <button
+                            onClick={() =>
+                                setFilter((prevState) => ({
+                                    ...prevState,
+                                    status: "received",
+                                }))
+                            }
+                            className={
+                                "rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " +
+                                (filter.status == "received"
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-transparent text-brand-default")
+                            }
+                        >
                             Received
                         </button>
-                        <button onClick={()=> setFilter(prevState=>({...prevState,status: "in-riview"}))} className={"rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " + (filter.status == "in-riview" ? "bg-brand-primary text-white" : "bg-transparent text-brand-default")}>
+                        <button
+                            onClick={() =>
+                                setFilter((prevState) => ({
+                                    ...prevState,
+                                    status: "in-riview",
+                                }))
+                            }
+                            className={
+                                "rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " +
+                                (filter.status == "in-riview"
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-transparent text-brand-default")
+                            }
+                        >
                             In Riview
                         </button>
-                        <button onClick={()=> setFilter(prevState=>({...prevState,status: "assigned"}))} className={"rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " + (filter.status == "assigned" ? "bg-brand-primary text-white" : "bg-transparent text-brand-default")}>
+                        <button
+                            onClick={() =>
+                                setFilter((prevState) => ({
+                                    ...prevState,
+                                    status: "assigned",
+                                }))
+                            }
+                            className={
+                                "rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " +
+                                (filter.status == "assigned"
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-transparent text-brand-default")
+                            }
+                        >
                             Assigned
                         </button>
-                        <button onClick={()=> setFilter(prevState=>({...prevState,status: "awaiting"}))} className={"rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " + (filter.status == "awaiting" ? "bg-brand-primary text-white" : "bg-transparent text-brand-default")}>
+                        <button
+                            onClick={() =>
+                                setFilter((prevState) => ({
+                                    ...prevState,
+                                    status: "awaiting",
+                                }))
+                            }
+                            className={
+                                "rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " +
+                                (filter.status == "awaiting"
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-transparent text-brand-default")
+                            }
+                        >
                             Awaiting your info
                         </button>
-                        <button onClick={()=> setFilter(prevState=>({...prevState,status: "resolved"}))} className={"rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " + (filter.status == "resolved" ? "bg-brand-primary text-white" : "bg-transparent text-brand-default")}>
+                        <button
+                            onClick={() =>
+                                setFilter((prevState) => ({
+                                    ...prevState,
+                                    status: "resolved",
+                                }))
+                            }
+                            className={
+                                "rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " +
+                                (filter.status == "resolved"
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-transparent text-brand-default")
+                            }
+                        >
                             Resolved
                         </button>
-                        <button onClick={()=> setFilter(prevState=>({...prevState,status: "closed"}))} className={"rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " + (filter.status == "closed" ? "bg-brand-primary text-white" : "bg-transparent text-brand-default")}>
+                        <button
+                            onClick={() =>
+                                setFilter((prevState) => ({
+                                    ...prevState,
+                                    status: "closed",
+                                }))
+                            }
+                            className={
+                                "rounded-full cursor-pointer text-sm sm:text-base font-public-sans font-400 border-0 py-1.5 px-3 sm:py-2 sm:px-6 " +
+                                (filter.status == "closed"
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-transparent text-brand-default")
+                            }
+                        >
                             Closed
                         </button>
                     </div>
@@ -233,11 +368,28 @@ export default function LiveFeedPage() {
                 </div>
 
                 <div className="grid *:rounded-none [&>*:first-child]:rounded-t-xl [&>*:last-child]:rounded-b-xl justify-center items-center grid-cols-1 w-full mt-8">
-                    {resultFilter.map((data) => {
-                        const category = categories.normalizeCategoriesById[data.topic];
-                        const agency = agencies.normalizeAgenciesById[category.agencyId];
-                        return <ReportCards department={agency.agencyName} variant={"variant-2"} {...data} key={data.id} />;
-                    })}
+                    {resultFilter.length == 0 ? (
+                        <div className="w-full text-center text-2xl p-4">
+                            There's no reports yet
+                        </div>
+                    ) : (
+                        resultFilter.map((data) => {
+                            const category =
+                                categories.normalizeCategoriesById[data.topic];
+                            const agency =
+                                agencies.normalizeAgenciesById[
+                                    category.agencyId
+                                ];
+                            return (
+                                <ReportCards
+                                    department={agency.agencyName}
+                                    variant={"variant-2"}
+                                    {...data}
+                                    key={data.id}
+                                />
+                            );
+                        })
+                    )}
                 </div>
             </div>
         </>

@@ -26,7 +26,7 @@ export default function UserDropdownMenu(props) {
         >
             <div className="w-10 h-10 shrink-0 flex items-center justify-center bg-brand-secondary text-brand-primary font-public-sans font-semibold text-base rounded-full">
                 {props.avatar && props.avatar?.length > 0 ? (
-                    <img src={props.avatar} alt="" />
+                    <img className="rounded-full" src={props.avatar} alt="" />
                 ) : (
                     initials
                 )}

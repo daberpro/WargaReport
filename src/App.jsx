@@ -76,6 +76,14 @@ async function authMiddleware(arg, next) {
     return await next();
 }
 
+async function onlyUserMiddleware(arg, next) {
+    await rehydrateStore();
+    if (!(store.getState().user.currentLoginUser.role == "user")) {
+        throw redirect("/admin");
+    }
+    return await next();
+}
+
 async function authAdminMiddleware(arg, next) {
     await rehydrateStore();
     if (!(store.getState().user.currentLoginUser.role == "admin")) {
@@ -130,6 +138,7 @@ const router = createBrowserRouter([
                     wrapAuthMiddlewareToPassSearchParams(
                         `?redirectTo=${encodeURIComponent("reporting")}`,
                     ),
+                    onlyUserMiddleware
                 ],
                 children: [
                     {
@@ -161,6 +170,7 @@ const router = createBrowserRouter([
                     wrapAuthMiddlewareToPassSearchParams(
                         `?redirectTo=${encodeURIComponent("reporting")}`,
                     ),
+                    onlyUserMiddleware
                 ],
             },
             {
@@ -214,6 +224,7 @@ const router = createBrowserRouter([
                     wrapAuthMiddlewareToPassSearchParams(
                         `?redirectTo=${encodeURIComponent("user")}`,
                     ),
+                    onlyUserMiddleware
                 ],
                 children: [
                     {
