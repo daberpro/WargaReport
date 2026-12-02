@@ -7,8 +7,10 @@ import { useEffect } from "react";
 export default function DetailReportPage() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { reports } = useSelector((state) => state.reports);
-    const report = reports.find(({ id: reportId }) => reportId === id) || {};
+    const { reports, categories, agencies } = useSelector((state) => state);
+    const report = reports.reports.find(({ id: reportId }) => reportId === id) || {};
+    const category = categories.normalizeCategoriesById[report.topic];
+    const agency = agencies.normalizeAgenciesById[category.agencyId];
 
     useEffect(() => {
         if (Object.keys(report).length == 0) {
@@ -634,7 +636,9 @@ export default function DetailReportPage() {
                                 Assigned Authority
                             </span>
                             <span className="font-public-sans font-600 text-base">
-                                No authority been assidgned
+                                {
+                                    agency.agencyName
+                                }
                             </span>
                         </div>
 
