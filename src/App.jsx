@@ -18,7 +18,7 @@ import DetailReportPage from "./pages/DetailReportPage";
 import ErrorPage from "./pages/ErrorPage";
 import AdminLayout from "./pages/admin/AdminLayout";
 
-import { verifyUserCredential } from "./lib/util";
+import { verifyUserCredential, uuidv4 } from "./lib/util";
 
 import DefaultLayout from "./components/DefaultLayout";
 
@@ -62,7 +62,7 @@ function wrapAuthMiddlewareToPassSearchParams(args) {
     return async function authMiddleware(arg, next) {
         await rehydrateStore();
         if (!verifyUserCredential(store.getState().users.users)) {
-            throw redirect(`/${args}&uuid=${crypto.randomUUID()}`);
+            throw redirect(`/${args}&uuid=${uuidv4()}`);
         }
         return await next();
     };

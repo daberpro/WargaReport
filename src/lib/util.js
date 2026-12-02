@@ -137,7 +137,7 @@ export function registerUser({
                     email?.trim()?.toLowerCase(),
             ))
     ) {
-        const userId = window.crypto.randomUUID();
+        const userId = uuidv4();
         const registerInfo = {
             fullname,
             email,
@@ -174,4 +174,10 @@ export function randomPasswordGenerator(length) {
         result += "@%!*?&"[Math.floor(Math.random() * 6)];
     }
     return result;
+}
+
+export function uuidv4() {
+  return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c =>
+    (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16)
+  );
 }

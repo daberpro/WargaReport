@@ -9,8 +9,9 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useDispatch } from "react-redux";
 import { officersActions } from "../../redux/slices/officers.slice";
 import { usersActions } from "../../redux/slices/users.slice";
-import { randomPasswordGenerator, registerUser } from "../../lib/util";
+import { randomPasswordGenerator, registerUser, uuidv4 } from "../../lib/util";
 import { userType } from "../../redux/types";
+
 
 function PlusIcon() {
     return (
@@ -60,7 +61,7 @@ export default function OfficerAccounts() {
 
     function handleOfficerData(data) {
         const password = randomPasswordGenerator(4);
-        const userId = crypto.randomUUID();
+        const userId = uuidv4();
         const currentIndex = officers.officers.length + 1;
 
         const userData = {

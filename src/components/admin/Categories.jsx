@@ -5,8 +5,8 @@ import * as YUP from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { categoriesActions } from "../../redux/slices/categories.slice";
-import { useSelector } from "react-redux";
-import { useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { uuidv4 } from "../../lib/util";
 
 function PlusIcon() {
     return (
@@ -75,7 +75,7 @@ export default function Categories() {
 
     function handleAddOrEdit(data) {
         const newCategoryData = {
-            id: crypto.randomUUID(),
+            id: uuidv4(),
             name: data.category,
             agencyId: data.agency, // reference agencyType
             sla: {

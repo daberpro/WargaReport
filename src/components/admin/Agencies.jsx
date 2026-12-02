@@ -7,6 +7,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { agenciesActions } from "../../redux/slices/agencies.slice";
+import { uuidv4 } from "../../lib/util";
+
 
 function PlusIcon() {
     return (
@@ -72,7 +74,7 @@ export default function Agencies() {
 
     function handleAgencyData(data) {
         const agencyData = {
-            id: data.id || crypto.randomUUID(),
+            id: data.id || uuidv4(),
             agencyName: data.agencyName,
             jurisdictionStatement: data.jurisdictionStatement,
             averageReponse: data.averageReponse,
